@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>12月讀經打卡表 - 神的旨意</title>
+<title>12月讀經唱詩打卡表 - 神的旨意</title>
 <style>
   :root {
     --primary: #6A1B9A;
@@ -13,35 +13,37 @@
     --text-gray: #666;
     --bg: #FAFAFA;
     --card-bg: #FFFFFF;
+    --border: #E0E0E0;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Microsoft JhengHei", sans-serif;
     background-color: var(--bg);
     color: var(--text-dark);
     margin: 0;
-    padding: 20px;
+    padding: 15px;
     line-height: 1.5;
   }
   .header {
     text-align: center;
-    padding: 20px 0 30px;
+    padding: 10px 0 20px;
   }
   .header h1 {
     color: var(--primary);
-    margin: 0 0 10px;
-    font-size: 24px;
+    margin: 0 0 5px;
+    font-size: 22px;
   }
   .header p {
     color: var(--text-gray);
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
   }
   
+  /* 進度條 */
   .progress-container {
     background: var(--card-bg);
-    padding: 15px 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 12px 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     margin-bottom: 20px;
     position: sticky;
     top: 10px;
@@ -50,15 +52,15 @@
   .progress-text {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--primary);
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
   }
   .progress-bar-bg {
     background: #E0E0E0;
-    height: 10px;
-    border-radius: 5px;
+    height: 8px;
+    border-radius: 4px;
     overflow: hidden;
   }
   .progress-bar-fill {
@@ -68,130 +70,122 @@
     transition: width 0.3s ease;
   }
 
+  /* 每日卡片 */
   .card {
     background: var(--card-bg);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(106, 27, 154, 0.08);
-    margin-bottom: 16px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(106, 27, 154, 0.08);
+    margin-bottom: 15px;
     overflow: hidden;
-    border-left: 5px solid var(--primary-light);
-    transition: transform 0.2s;
+    border: 1px solid var(--border);
   }
   .card.completed {
-    border-left-color: var(--primary);
-    opacity: 0.8;
+    border-color: var(--primary-light);
+    background-color: #fcfaff;
   }
-  .card.completed .date-badge {
-    background: #9E9E9E;
-  }
-
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
-    background: linear-gradient(to right, var(--primary-light), transparent);
-    border-bottom: 1px solid #F0F0F0;
+    padding: 10px 15px;
+    background: var(--primary-light);
+    border-bottom: 1px solid var(--border);
   }
-  .card-title {
+  .date-text {
     font-weight: bold;
     font-size: 16px;
     color: var(--primary);
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .date-badge {
-    background: var(--primary);
-    color: white;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 12px;
   }
   
-  .card-body {
-    padding: 20px;
+  .task-list {
+    padding: 10px 15px;
   }
-  .topic {
-    font-size: 15px;
-    font-weight: bold;
-    color: var(--secondary);
-    margin-bottom: 15px;
-  }
-  
-  .reading-item {
+  .task-item {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 12px;
-    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
   }
-  .reading-label {
-    width: 80px;
-    color: var(--text-gray);
+  .task-item:last-child {
+    border-bottom: none;
+  }
+  
+  /* 打勾方塊 */
+  .task-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    margin-right: 10px;
+    margin-top: 2px;
+    cursor: pointer;
     flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .task-item input[type="checkbox"]:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+  .task-item input[type="checkbox"]:checked::after {
+    content: '✔';
+    color: white;
+    position: absolute;
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .task-item input[type="checkbox"]:checked + .task-content {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  .task-label {
+    background: #f0f0f0;
+    color: var(--text-gray);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    font-weight: bold;
+  }
+  .task-content {
+    font-size: 14px;
+    color: var(--text-dark);
+    flex-grow: 1;
+    transition: opacity 0.2s;
+  }
+  .task-content a {
+    color: var(--secondary);
+    text-decoration: none;
     font-weight: 500;
   }
-  .reading-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .reading-links a {
-    display: inline-block;
-    background: #F0F0F0;
-    color: var(--primary);
-    text-decoration: none;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    transition: background 0.2s;
-  }
-  .reading-links a:hover {
-    background: var(--primary-light);
-  }
-
-  .hymn-row {
-    margin-top: 15px;
-    padding-top: 15px;
-    border-top: 1px dashed #E0E0E0;
-    font-size: 14px;
-  }
-  .hymn-row span {
-    font-weight: bold;
+  .task-content a:active {
     color: var(--primary);
   }
-
-  .checkbox-wrapper {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    padding: 5px;
-  }
-  .checkbox-wrapper input {
-    width: 24px;
-    height: 24px;
-    accent-color: var(--primary);
-    cursor: pointer;
-  }
-
-  @media (max-width: 600px) {
-    .reading-item { flex-direction: column; gap: 5px; }
-    .reading-label { width: 100%; }
+  .song-title {
+    font-size: 12px;
+    color: var(--text-gray);
+    display: block;
+    margin-top: 2px;
   }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>12月每日讀經打卡表</h1>
+  <h1>12月讀經唱詩打卡表</h1>
   <p>主題：神的旨意 · 恩典重重叠叠</p>
 </div>
 
 <div class="progress-container">
   <div class="progress-text">
-    <span>本月進度</span>
-    <span id="progress-num">0 / 31 日</span>
+    <span>本月總進度</span>
+    <span id="progress-text">0 / 124 項</span>
   </div>
   <div class="progress-bar-bg">
     <div class="progress-bar-fill" id="progress-bar"></div>
@@ -202,378 +196,342 @@
 
   <!-- Day 1 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月1日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="topic">（隨己意行作萬事的神）</div>
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Psalm%20115%3A1-8&version=CUVT" target="_blank">詩一一五1-8</a><a href="https://www.biblegateway.com/passage/?search=Psalm%206&version=CUVT" target="_blank">詩6</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%201-2&version=CUVT" target="_blank">代上1-2</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊53(1,2,3)</span></div>
+    <div class="card-header"><span class="date-text">12月1日 星期二</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+115%3A1-8&version=CUVT" target="_blank">詩篇 一一五1-8</a> (隨己意行作萬事的神)</div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+6&version=CUVT" target="_blank">詩篇 6</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+1-2&version=CUVT" target="_blank">歷代志上 1-2</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/53" target="_blank">合訂本1冊53(1,2,3)</a></div></div>
     </div>
   </div>
 
   <!-- Day 2 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月2日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Psalm%20135%3A4-12&version=CUVT" target="_blank">詩一三五4-12</a><a href="https://www.biblegateway.com/passage/?search=Psalm%207&version=CUVT" target="_blank">詩7</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%203-4&version=CUVT" target="_blank">代上3-4</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊48(1,2,4)</span></div>
+    <div class="card-header"><span class="date-text">12月2日 星期三</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+135%3A4-12&version=CUVT" target="_blank">詩篇 一三五4-12</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+7&version=CUVT" target="_blank">詩篇 7</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+3-4&version=CUVT" target="_blank">歷代志上 3-4</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/48" target="_blank">合訂本1冊48(1,2,4)</a></div></div>
     </div>
   </div>
 
   <!-- Day 3 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月3日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Jonah%201%3A11-16&version=CUVT" target="_blank">拿一11-16</a><a href="https://www.biblegateway.com/passage/?search=Psalm%208&version=CUVT" target="_blank">詩8</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%205-6&version=CUVT" target="_blank">代上5-6</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊44</span></div>
+    <div class="card-header"><span class="date-text">12月3日 星期四</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Jonah+1%3A11-16&version=CUVT" target="_blank">約拿書 一11-16</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+8&version=CUVT" target="_blank">詩篇 8</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+5-6&version=CUVT" target="_blank">歷代志上 5-6</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/44" target="_blank">合訂本1冊44</a></div></div>
     </div>
   </div>
 
   <!-- Day 4 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月4日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Daniel%204%3A34-37&version=CUVT" target="_blank">但四34-37</a><a href="https://www.biblegateway.com/passage/?search=Psalm%209&version=CUVT" target="_blank">詩9</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%207-8&version=CUVT" target="_blank">代上7-8</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊54</span></div>
+    <div class="card-header"><span class="date-text">12月4日 星期五</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Daniel+4%3A34-37&version=CUVT" target="_blank">但以理書 四34-37</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+9&version=CUVT" target="_blank">詩篇 9</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+7-8&version=CUVT" target="_blank">歷代志上 7-8</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/54" target="_blank">合訂本1冊54</a></div></div>
     </div>
   </div>
 
   <!-- Day 5 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月5日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Job%2042%3A2-5&version=CUVT" target="_blank">伯四十二2-5</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2010&version=CUVT" target="_blank">詩10</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%209-10&version=CUVT" target="_blank">代上9-10</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊57</span></div>
+    <div class="card-header"><span class="date-text">12月5日 星期六</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Job+42%3A2-5&version=CUVT" target="_blank">約伯記 四十二2-5</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+10&version=CUVT" target="_blank">詩篇 10</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+9-10&version=CUVT" target="_blank">歷代志上 9-10</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/57" target="_blank">合訂本1冊57</a></div></div>
     </div>
   </div>
 
   <!-- Day 6 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月6日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Isaiah%2046%3A8-10&version=CUVT" target="_blank">賽四十六8-10</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2011&version=CUVT" target="_blank">詩11</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2011-12&version=CUVT" target="_blank">代上11-12</a></div></div>
-      <div class="hymn-row">詩歌：<span>11冊48</span></div>
+    <div class="card-header"><span class="date-text">12月6日 星期日</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Isaiah+46%3A8-10&version=CUVT" target="_blank">以賽亞書 四十六8-10</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+11&version=CUVT" target="_blank">詩篇 11</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+11-12&version=CUVT" target="_blank">歷代志上 11-12</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/48" target="_blank">11冊48</a></div></div>
     </div>
   </div>
 
   <!-- Day 7 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月7日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="topic">（衪可喜悅的旨意）</div>
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A3-5&version=CUVT" target="_blank">弗一3-5</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2012&version=CUVT" target="_blank">詩12</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2013-14&version=CUVT" target="_blank">代上13-14</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本2冊109(1,2)</span></div>
+    <div class="card-header"><span class="date-text">12月7日 星期一</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians+1%3A3-5&version=CUVT" target="_blank">以弗所書 一3-5</a> (衪可喜悅的旨意)</div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+12&version=CUVT" target="_blank">詩篇 12</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+13-14&version=CUVT" target="_blank">歷代志上 13-14</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/109" target="_blank">合訂本2冊109(1,2)</a></div></div>
     </div>
   </div>
 
   <!-- Day 8 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月8日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A6-10&version=CUVT" target="_blank">弗一6-10</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2013&version=CUVT" target="_blank">詩13</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2015-16&version=CUVT" target="_blank">代上15-16</a></div></div>
-      <div class="hymn-row">詩歌：<span>13冊24(1,2)</span></div>
+    <div class="card-header"><span class="date-text">12月8日 星期二</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians+1%3A6-10&version=CUVT" target="_blank">以弗所書 一6-10</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+13&version=CUVT" target="_blank">詩篇 13</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+15-16&version=CUVT" target="_blank">歷代志上 15-16</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/24" target="_blank">13冊24(1,2)</a></div></div>
     </div>
   </div>
 
   <!-- Day 9 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月9日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A11-14&version=CUVT" target="_blank">弗一11-14</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2014&version=CUVT" target="_blank">詩14</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2017-18&version=CUVT" target="_blank">代上17-18</a></div></div>
-      <div class="hymn-row">詩歌：<span>14冊33</span></div>
+    <div class="card-header"><span class="date-text">12月9日 星期三</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians+1%3A11-14&version=CUVT" target="_blank">以弗所書 一11-14</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+14&version=CUVT" target="_blank">詩篇 14</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+17-18&version=CUVT" target="_blank">歷代志上 17-18</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/33" target="_blank">14冊33</a></div></div>
     </div>
   </div>
 
   <!-- Day 10 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月10日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Ephesians%203%3A8-11&version=CUVT" target="_blank">弗三8-11</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2015&version=CUVT" target="_blank">詩15</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2019-20&version=CUVT" target="_blank">代上19-20</a></div></div>
-      <div class="hymn-row">詩歌：<span>21冊26</span></div>
+    <div class="card-header"><span class="date-text">12月10日 星期四</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians+3%3A8-11&version=CUVT" target="_blank">以弗所書 三8-11</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+15&version=CUVT" target="_blank">詩篇 15</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+19-20&version=CUVT" target="_blank">歷代志上 19-20</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/26" target="_blank">21冊26</a></div></div>
     </div>
   </div>
 
   <!-- Day 11 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月11日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Romans%2011%3A33-36&version=CUVT" target="_blank">羅十一33-36</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2016&version=CUVT" target="_blank">詩16</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2021-22&version=CUVT" target="_blank">代上21-22</a></div></div>
-      <div class="hymn-row">詩歌：<span>21冊70</span></div>
+    <div class="card-header"><span class="date-text">12月11日 星期五</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Romans+11%3A33-36&version=CUVT" target="_blank">羅馬書 十一33-36</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+16&version=CUVT" target="_blank">詩篇 16</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+21-22&version=CUVT" target="_blank">歷代志上 21-22</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/70" target="_blank">21冊70</a></div></div>
     </div>
   </div>
 
   <!-- Day 12 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月12日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A1-2&version=CUVT" target="_blank">羅十二1-2</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2017&version=CUVT" target="_blank">詩17</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2023-24&version=CUVT" target="_blank">代上23-24</a></div></div>
-      <div class="hymn-row">詩歌：<span>21冊48(1,2)</span></div>
+    <div class="card-header"><span class="date-text">12月12日 星期六</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Romans+12%3A1-2&version=CUVT" target="_blank">羅馬書 十二1-2</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+17&version=CUVT" target="_blank">詩篇 17</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+23-24&version=CUVT" target="_blank">歷代志上 23-24</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/48" target="_blank">21冊48(1,2)</a></div></div>
     </div>
   </div>
 
   <!-- Day 13 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月13日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Romans%2016%3A25-27&version=CUVT" target="_blank">羅十六25-27</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2018&version=CUVT" target="_blank">詩18</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2025-26&version=CUVT" target="_blank">代上25-26</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊185(1,2,3)</span></div>
+    <div class="card-header"><span class="date-text">12月13日 星期日</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Romans+16%3A25-27&version=CUVT" target="_blank">羅馬書 十六25-27</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+18&version=CUVT" target="_blank">詩篇 18</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+25-26&version=CUVT" target="_blank">歷代志上 25-26</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/185" target="_blank">合訂本1冊185(1,2,3)</a></div></div>
     </div>
   </div>
 
   <!-- Day 14 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月14日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A15-18&version=CUVT" target="_blank">帖前五15-18</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2019&version=CUVT" target="_blank">詩19</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2027-28&version=CUVT" target="_blank">代上27-28</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊164</span></div>
+    <div class="card-header"><span class="date-text">12月14日 星期一</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Thessalonians+5%3A15-18&version=CUVT" target="_blank">帖撒羅尼迦前書 五15-18</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+19&version=CUVT" target="_blank">詩篇 19</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+27-28&version=CUVT" target="_blank">歷代志上 27-28</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/164" target="_blank">合訂本1冊164</a></div></div>
     </div>
   </div>
 
   <!-- Day 15 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月15日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Revelation%204%3A10-11&version=CUVT" target="_blank">啟四10-11</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2020&version=CUVT" target="_blank">詩20</a><a href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2029&version=CUVT" target="_blank">代上29</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊90(2,3,4)</span></div>
+    <div class="card-header"><span class="date-text">12月15日 星期二</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Revelation+4%3A10-11&version=CUVT" target="_blank">啟示錄 四10-11</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+20&version=CUVT" target="_blank">詩篇 20</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Chronicles+29&version=CUVT" target="_blank">歷代志上 29</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/90" target="_blank">合訂本1冊90(2,3,4)</a></div></div>
     </div>
   </div>
 
   <!-- Day 16 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月16日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=James%201%3A16-18&version=CUVT" target="_blank">雅一16-18</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2021&version=CUVT" target="_blank">詩21</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%201-2&version=CUVT" target="_blank">代下1-2</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊90(6,8,9)</span></div>
+    <div class="card-header"><span class="date-text">12月16日 星期三</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=James+1%3A16-18&version=CUVT" target="_blank">雅各書 一16-18</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+21&version=CUVT" target="_blank">詩篇 21</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+1-2&version=CUVT" target="_blank">歷代志下 1-2</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/90" target="_blank">合訂本1冊90(6,8,9)</a></div></div>
     </div>
   </div>
 
   <!-- Day 17 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月17日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="topic">（照神旨意行）</div>
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Matthew%206%3A9-10&version=CUVT" target="_blank">太六9-10</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2022&version=CUVT" target="_blank">詩22</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%203-4&version=CUVT" target="_blank">代下3-4</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本2冊119(1,2,3)</span></div>
+    <div class="card-header"><span class="date-text">12月17日 星期四</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Matthew+6%3A9-10&version=CUVT" target="_blank">馬太福音 六9-10</a> (照神旨意行)</div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+22&version=CUVT" target="_blank">詩篇 22</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+3-4&version=CUVT" target="_blank">歷代志下 3-4</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/119" target="_blank">合訂本2冊119(1,2,3)</a></div></div>
     </div>
   </div>
 
   <!-- Day 18 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月18日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Hebrews%2010%3A3-7&version=CUVT" target="_blank">來十3-7</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2023&version=CUVT" target="_blank">詩23</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%205-6&version=CUVT" target="_blank">代下5-6</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊180(4,5,6)</span></div>
+    <div class="card-header"><span class="date-text">12月18日 星期五</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Hebrews+10%3A3-7&version=CUVT" target="_blank">希伯來書 十3-7</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+23&version=CUVT" target="_blank">詩篇 23</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+5-6&version=CUVT" target="_blank">歷代志下 5-6</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/180" target="_blank">合訂本1冊180(4,5,6)</a></div></div>
     </div>
   </div>
 
   <!-- Day 19 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月19日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Hebrews%2010%3A8-12&version=CUVT" target="_blank">來十8-12</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2024&version=CUVT" target="_blank">詩24</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%207-8&version=CUVT" target="_blank">代下7-8</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊180(7,8,9)</span></div>
+    <div class="card-header"><span class="date-text">12月19日 星期六</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Hebrews+10%3A8-12&version=CUVT" target="_blank">希伯來書 十8-12</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+24&version=CUVT" target="_blank">詩篇 24</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+7-8&version=CUVT" target="_blank">歷代志下 7-8</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/180" target="_blank">合訂本1冊180(7,8,9)</a></div></div>
     </div>
   </div>
 
   <!-- Day 20 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月20日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A18-22&version=CUVT" target="_blank">太七18-22</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2025&version=CUVT" target="_blank">詩25</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%209-10&version=CUVT" target="_blank">代下9-10</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊183</span></div>
+    <div class="card-header"><span class="date-text">12月20日 星期日</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Matthew+7%3A18-22&version=CUVT" target="_blank">馬太福音 七18-22</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+25&version=CUVT" target="_blank">詩篇 25</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+9-10&version=CUVT" target="_blank">歷代志下 9-10</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/183" target="_blank">合訂本1冊183</a></div></div>
     </div>
   </div>
 
   <!-- Day 21 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月21日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="topic">（主順從父神）</div>
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%204%3A31-34&version=CUVT" target="_blank">約四31-34</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2026&version=CUVT" target="_blank">詩26</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2011-12&version=CUVT" target="_blank">代下11-12</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本2冊54</span></div>
+    <div class="card-header"><span class="date-text">12月21日 星期一</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+4%3A31-34&version=CUVT" target="_blank">約翰福音 四31-34</a> (主順從父神)</div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+26&version=CUVT" target="_blank">詩篇 26</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+11-12&version=CUVT" target="_blank">歷代志下 11-12</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/54" target="_blank">合訂本2冊54</a></div></div>
     </div>
   </div>
 
   <!-- Day 22 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月22日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%205%3A19-20&version=CUVT" target="_blank">約五19-20</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2027&version=CUVT" target="_blank">詩27</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2013-14&version=CUVT" target="_blank">代下13-14</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本2冊56</span></div>
+    <div class="card-header"><span class="date-text">12月22日 星期二</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+5%3A19-20&version=CUVT" target="_blank">約翰福音 五19-20</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+27&version=CUVT" target="_blank">詩篇 27</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+13-14&version=CUVT" target="_blank">歷代志下 13-14</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/56" target="_blank">合訂本2冊56</a></div></div>
     </div>
   </div>
 
   <!-- Day 23 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月23日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%205%3A30-32&version=CUVT" target="_blank">約五30-32</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2028&version=CUVT" target="_blank">詩28</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2015-16&version=CUVT" target="_blank">代下15-16</a></div></div>
-      <div class="hymn-row">詩歌：<span>17冊42</span></div>
+    <div class="card-header"><span class="date-text">12月23日 星期三</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+5%3A30-32&version=CUVT" target="_blank">約翰福音 五30-32</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+28&version=CUVT" target="_blank">詩篇 28</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+15-16&version=CUVT" target="_blank">歷代志下 15-16</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/42" target="_blank">17冊42</a></div></div>
     </div>
   </div>
 
   <!-- Day 24 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月24日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%206%3A32-35&version=CUVT" target="_blank">約六32-35</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2029&version=CUVT" target="_blank">詩29</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2017-18&version=CUVT" target="_blank">代下17-18</a></div></div>
-      <div class="hymn-row">詩歌：<span>17冊45(2,3)</span></div>
+    <div class="card-header"><span class="date-text">12月24日 星期四</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+6%3A32-35&version=CUVT" target="_blank">約翰福音 六32-35</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+29&version=CUVT" target="_blank">詩篇 29</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+17-18&version=CUVT" target="_blank">歷代志下 17-18</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/45" target="_blank">17冊45(2,3)</a></div></div>
     </div>
   </div>
 
   <!-- Day 25 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月25日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%206%3A36-39&version=CUVT" target="_blank">約六36-39</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2030&version=CUVT" target="_blank">詩30</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2019-20&version=CUVT" target="_blank">代下19-20</a></div></div>
-      <div class="hymn-row">詩歌：<span>13冊34</span></div>
+    <div class="card-header"><span class="date-text">12月25日 星期五</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+6%3A36-39&version=CUVT" target="_blank">約翰福音 六36-39</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+30&version=CUVT" target="_blank">詩篇 30</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+19-20&version=CUVT" target="_blank">歷代志下 19-20</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/34" target="_blank">13冊34</a></div></div>
     </div>
   </div>
 
   <!-- Day 26 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月26日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%207%3A15-18&version=CUVT" target="_blank">約七15-18</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2031&version=CUVT" target="_blank">詩31</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2021-22&version=CUVT" target="_blank">代下21-22</a></div></div>
-      <div class="hymn-row">詩歌：<span>17冊87(2,3)</span></div>
+    <div class="card-header"><span class="date-text">12月26日 星期六</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+7%3A15-18&version=CUVT" target="_blank">約翰福音 七15-18</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+31&version=CUVT" target="_blank">詩篇 31</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+21-22&version=CUVT" target="_blank">歷代志下 21-22</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/87" target="_blank">17冊87(2,3)</a></div></div>
     </div>
   </div>
 
   <!-- Day 27 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月27日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Luke%2022%3A39-43&version=CUVT" target="_blank">路廿二39-43</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2032&version=CUVT" target="_blank">詩32</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2023-24&version=CUVT" target="_blank">代下23-24</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊91(1,3,6)</span></div>
+    <div class="card-header"><span class="date-text">12月27日 星期日</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Luke+22%3A39-43&version=CUVT" target="_blank">路加福音 廿二39-43</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+32&version=CUVT" target="_blank">詩篇 32</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+23-24&version=CUVT" target="_blank">歷代志下 23-24</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/91" target="_blank">合訂本1冊91(1,3,6)</a></div></div>
     </div>
   </div>
 
   <!-- Day 28 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月28日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="topic">（順命的兒女）</div>
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=Luke%202%3A46-51&version=CUVT" target="_blank">路二46-51</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2033&version=CUVT" target="_blank">詩33</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2027-28&version=CUVT" target="_blank">代下27-28</a></div></div>
-      <div class="hymn-row">詩歌：<span>合訂本1冊92(1,2,3)</span></div>
+    <div class="card-header"><span class="date-text">12月28日 星期一</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Luke+2%3A46-51&version=CUVT" target="_blank">路加福音 二46-51</a> (順命的兒女)</div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+33&version=CUVT" target="_blank">詩篇 33</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+27-28&version=CUVT" target="_blank">歷代志下 27-28</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/92" target="_blank">合訂本1冊92(1,2,3)</a></div></div>
     </div>
   </div>
 
   <!-- Day 29 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月29日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=1%20Peter%204%3A1-2&version=CUVT" target="_blank">彼前四1-2</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2034&version=CUVT" target="_blank">詩34</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2029-30&version=CUVT" target="_blank">代下29-30</a></div></div>
-      <div class="hymn-row">詩歌：<span>12冊50</span></div>
+    <div class="card-header"><span class="date-text">12月29日 星期二</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Peter+4%3A1-2&version=CUVT" target="_blank">彼得前書 四1-2</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+34&version=CUVT" target="_blank">詩篇 34</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+29-30&version=CUVT" target="_blank">歷代志下 29-30</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/50" target="_blank">12冊50</a></div></div>
     </div>
   </div>
 
   <!-- Day 30 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月30日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=1%20Peter%201%3A13-14&version=CUVT" target="_blank">彼前一13-14</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2035&version=CUVT" target="_blank">詩35</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2031-32&version=CUVT" target="_blank">代下31-32</a></div></div>
-      <div class="hymn-row">詩歌：<span>12冊53</span></div>
+    <div class="card-header"><span class="date-text">12月30日 星期三</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1+Peter+1%3A13-14&version=CUVT" target="_blank">彼得前書 一13-14</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+35&version=CUVT" target="_blank">詩篇 35</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+31-32&version=CUVT" target="_blank">歷代志下 31-32</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/53" target="_blank">12冊53</a></div></div>
     </div>
   </div>
 
   <!-- Day 31 -->
   <div class="card">
-    <div class="card-header">
-      <h3 class="card-title"><span class="date-badge">12月31日</span></h3>
-      <label class="checkbox-wrapper"><input type="checkbox" class="day-checkbox"></label>
-    </div>
-    <div class="card-body">
-      <div class="reading-item"><div class="reading-label">親近主：</div><div class="reading-links"><a href="https://www.biblegateway.com/passage/?search=John%2021%3A18-19&version=CUVT" target="_blank">約廿一18-19</a><a href="https://www.biblegateway.com/passage/?search=Psalm%2036&version=CUVT" target="_blank">詩36</a><a href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2033-34&version=CUVT" target="_blank">代下33-34</a></div></div>
-      <div class="hymn-row">詩歌：<span>12冊54</span></div>
+    <div class="card-header"><span class="date-text">12月31日 星期四</span></div>
+    <div class="task-list">
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John+21%3A18-19&version=CUVT" target="_blank">約翰福音 廿一18-19</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">詩篇</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm+36&version=CUVT" target="_blank">詩篇 36</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">快讀</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=2+Chronicles+33-34&version=CUVT" target="_blank">歷代志下 33-34</a></div></div>
+      <div class="task-item"><input type="checkbox" class="task-checkbox"><span class="task-label">唱詩</span><div class="task-content"><a href="https://churchofgod.org.hk/hymn/54" target="_blank">12冊54</a></div></div>
     </div>
   </div>
 
@@ -581,27 +539,30 @@
 
 <script>
   // 處理打勾同進度條嘅 JavaScript
-  const checkboxes = document.querySelectorAll('.day-checkbox');
-  const progressNum = document.getElementById('progress-num');
+  const checkboxes = document.querySelectorAll('.task-checkbox');
+  const progressText = document.getElementById('progress-text');
   const progressBar = document.getElementById('progress-bar');
 
   function updateProgress() {
     const total = checkboxes.length;
-    const checked = document.querySelectorAll('.day-checkbox:checked').length;
+    const checked = document.querySelectorAll('.task-checkbox:checked').length;
     
     // 更新文字
-    progressNum.textContent = `${checked} / ${total} 日`;
+    progressText.textContent = `${checked} / ${total} 項`;
     
     // 更新進度條
     const percentage = (checked / total) * 100;
     progressBar.style.width = `${percentage}%`;
 
-    // 更新 Card 狀態 (變色)
-    checkboxes.forEach(cb => {
-      if (cb.checked) {
-        cb.closest('.card').classList.add('completed');
+    // 當所有任務打晒勾，Card 加個 completed class (可以留白或者變色)
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      const cardCheckboxes = card.querySelectorAll('.task-checkbox');
+      const cardChecked = card.querySelectorAll('.task-checkbox:checked');
+      if (cardCheckboxes.length === cardChecked.length) {
+        card.classList.add('completed');
       } else {
-        cb.closest('.card').classList.remove('completed');
+        card.classList.remove('completed');
       }
     });
   }
