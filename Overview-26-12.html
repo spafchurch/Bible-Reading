@@ -32,16 +32,19 @@
     padding-bottom: 20px;
   }
   
-  /* 頂部標題 (只保留原本嗰句) */
+  /* 深紫色 Header 只保留 1 roll */
   .header {
     background-color: var(--purple-dark);
     color: #fff;
     text-align: center;
-    padding: 12px 15px; 
+    padding: 15px; 
     margin-bottom: 15px;
   }
-  .header h1 { margin: 0 0 5px 0; font-size: 22px; }
-  .header p { margin: 0; font-size: 14px; opacity: 0.95; }
+  .header h1 { 
+    margin: 0; 
+    font-size: 22px; 
+    letter-spacing: 1px;
+  }
   
   /* 左右說明文字區塊 */
   .info-wrapper {
@@ -59,7 +62,6 @@
     border-left: 4px solid var(--purple-dark);
     line-height: 1.6;
   }
-  /* 因為左邊刪咗標題，而家啲字可以對齊 */
   .info-box p {
     margin: 0 0 6px 0;
   }
@@ -126,13 +128,12 @@
 <body>
 
 <div class="container">
-  <!-- Header 刪除咗多餘嗰句，保留原本標題 -->
+  <!-- 深紫色 Header 只有一行字 -->
   <div class="header">
-    <h1>12月讀經唱詩表 · 神的旨意 · 恩典重重叠叠</h1>
-    <p>2026年12月 · 快讀：詩篇 6-36、歷代志上、下 （請自行對照實體聖經及詩歌冊）</p>
+    <h1>12月親主 TEAM 讀經表：神的旨意. 恩典重重疊疊</h1>
   </div>
 
-  <!-- 左右說明文字區塊 (左邊已刪除標題同快讀) -->
+  <!-- 左右說明文字區塊 -->
   <div class="info-wrapper">
     <div class="info-box">
       <p>此讀經表只作參考，各親近主Team或個人可因應需要作出調整。</p>
