@@ -56,6 +56,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
+    table-layout: fixed; /* 固定欄闊，確保對齊 */
   }
   th {
     background-color: #f8f0fb;
@@ -83,9 +84,11 @@
     letter-spacing: 0.5px;
   }
   
-  .date-col { width: 25px; text-align: center; font-weight: bold; color: var(--purple-dark); }
-  .topic-col { color: var(--purple-main); font-style: italic; font-size: 12px; width: 90px; text-align: center; }
-  .hymn-col { color: var(--purple-dark); font-weight: bold; width: 110px; text-align: right; }
+  /* 重新分配每一欄嘅寬度 */
+  .date-col { width: 30px; text-align: center; font-weight: bold; color: var(--purple-dark); }
+  .reading-col { width: auto; } /* 經文自動填滿剩餘空間 */
+  .topic-col { width: 80px; text-align: center; color: var(--purple-main); font-style: italic; font-size: 12px; }
+  .hymn-col { width: 120px; text-align: right; color: var(--purple-dark); font-weight: bold; }
   
   /* 手機版自動變返上下排 */
   @media (max-width: 1024px) {
@@ -111,7 +114,7 @@
         <thead>
           <tr>
             <th class="date-col">日</th>
-            <th>親近主默想 / 快讀進度</th>
+            <th class="reading-col">親近主默想 / 快讀進度</th>
             <th class="topic-col">詩歌主題</th>
             <th class="hymn-col">詩歌</th>
           </tr>
@@ -146,7 +149,7 @@
         <thead>
           <tr>
             <th class="date-col">日</th>
-            <th>親近主默想 / 快讀進度</th>
+            <th class="reading-col">親近主默想 / 快讀進度</th>
             <th class="topic-col">詩歌主題</th>
             <th class="hymn-col">詩歌</th>
           </tr>
