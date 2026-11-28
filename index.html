@@ -23,7 +23,7 @@
     line-height: 1.6;
   }
   .container {
-    max-width: 1000px;
+    max-width: 1300px; /* 加闊以容納左右兩個表 */
     margin: 0 auto;
     background: #fff;
     border-radius: 12px;
@@ -41,22 +41,32 @@
   .header h1 { margin: 0 0 10px 0; font-size: 24px; }
   .header p { margin: 5px 0; font-size: 14px; opacity: 0.9; }
   
+  /* 左右並排嘅設定 */
+  .tables-wrapper {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  .table-half {
+    flex: 1;
+    width: 50%;
+  }
+
   table {
-    width: 95%;
-    margin: 0 auto;
+    width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 13px;
   }
   th {
     background-color: #f8f0fb;
     color: var(--purple-dark);
-    padding: 12px 8px;
+    padding: 10px 4px;
     border-bottom: 2px solid var(--purple-dark);
     text-align: left;
     font-weight: bold;
   }
   td {
-    padding: 10px 8px;
+    padding: 8px 4px;
     border-bottom: 1px dashed #e0e0e0;
     vertical-align: middle;
   }
@@ -68,9 +78,9 @@
     font-weight: bold;
   }
   .group-header td {
-    padding: 8px 12px;
-    font-size: 15px;
-    letter-spacing: 1px;
+    padding: 6px 8px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
   }
   
   /* 經文連結 */
@@ -81,15 +91,14 @@
   }
   a.bible-link:hover { color: var(--purple-dark); }
   
-  .date-col { width: 40px; text-align: center; font-weight: bold; color: var(--purple-dark); }
-  .topic-col { color: var(--purple-main); font-style: italic; font-size: 13px; width: 120px; text-align: center; }
-  .hymn-col { color: var(--purple-dark); font-weight: bold; width: 150px; text-align: right; }
+  .date-col { width: 25px; text-align: center; font-weight: bold; color: var(--purple-dark); }
+  .topic-col { color: var(--purple-main); font-style: italic; font-size: 12px; width: 80px; text-align: center; }
+  .hymn-col { color: var(--purple-dark); font-weight: bold; width: 100px; text-align: right; }
   
-  @media (max-width: 600px) {
-    table { font-size: 13px; }
-    th, td { padding: 8px 4px; }
-    .topic-col { font-size: 12px; width: 90px; }
-    .hymn-col { width: 110px; }
+  /* 手機版自動變返上下排 */
+  @media (max-width: 1024px) {
+    .tables-wrapper { flex-direction: column; padding: 0 10px; }
+    .table-half { width: 100%; }
   }
 </style>
 </head>
@@ -102,60 +111,80 @@
     <p>（點按經文開聖經內文，詩歌請對照實體詩歌冊）</p>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th class="date-col">日</th>
-        <th>親近主默想 / 快讀進度</th>
-        <th class="topic-col">詩歌主題</th>
-        <th class="hymn-col">詩歌</th>
-      </tr>
-    </thead>
-    <tbody>
-      <!-- 1-6日：經文主題「隨己意行作萬事的神」，詩歌主題「主耶穌基督的恩典」 -->
-      <tr class="group-header"><td colspan="4">（隨己意行作萬事的神 / 主耶穌基督的恩典）</td></tr>
-      <tr><td class="date-col">1</td><td><a class="bible-link" href="https://bible.com/bible/139/psa.115.1-8.CUNPSS" target="_blank">詩一一五1-8</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.6.CUNPSS" target="_blank">詩6</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.1-2.CUNPSS" target="_blank">代上1-2</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊53(1,2,3)</td></tr>
-      <tr><td class="date-col">2</td><td><a class="bible-link" href="https://bible.com/bible/139/psa.135.4-12.CUNPSS" target="_blank">詩一三五4-12</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.7.CUNPSS" target="_blank">詩7</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.3-4.CUNPSS" target="_blank">代上3-4</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊48(1,2,4)</td></tr>
-      <tr><td class="date-col">3</td><td><a class="bible-link" href="https://bible.com/bible/139/jon.1.11-16.CUNPSS" target="_blank">拿一11-16</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.8.CUNPSS" target="_blank">詩8</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.5-6.CUNPSS" target="_blank">代上5-6</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊44</td></tr>
-      <tr><td class="date-col">4</td><td><a class="bible-link" href="https://bible.com/bible/139/dan.4.34-37.CUNPSS" target="_blank">但四34-37</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.9.CUNPSS" target="_blank">詩9</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.7-8.CUNPSS" target="_blank">代上7-8</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊54</td></tr>
-      <tr><td class="date-col">5</td><td><a class="bible-link" href="https://bible.com/bible/139/job.42.2-5.CUNPSS" target="_blank">伯四十二2-5</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.10.CUNPSS" target="_blank">詩10</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.9-10.CUNPSS" target="_blank">代上9-10</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊57</td></tr>
-      <tr><td class="date-col">6</td><td><a class="bible-link" href="https://bible.com/bible/139/isa.46.8-10.CUNPSS" target="_blank">賽四十六8-10</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.11.CUNPSS" target="_blank">詩11</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.11-12.CUNPSS" target="_blank">代上11-12</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">11冊48</td></tr>
-      <tr><td class="date-col">7</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.1.3-5.CUNPSS" target="_blank">弗一3-5</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.12.CUNPSS" target="_blank">詩12</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.13-14.CUNPSS" target="_blank">代上13-14</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本2冊109(1,2)</td></tr>
+  <div class="tables-wrapper">
+    
+    <!-- 左邊：1-16日 -->
+    <div class="table-half">
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">日</th>
+            <th>親近主默想 / 快讀進度</th>
+            <th class="topic-col">主題</th>
+            <th class="hymn-col">詩歌</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-header"><td colspan="4">（隨己意行作萬事的神 / 主恩豐富）</td></tr>
+          <tr><td class="date-col">1</td><td><a class="bible-link" href="https://bible.com/bible/139/psa.115.1-8.CUNPSS" target="_blank">詩一一五1-8</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.6.CUNPSS" target="_blank">詩6</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.1-2.CUNPSS" target="_blank">代上1-2</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊53(1,2,3)</td></tr>
+          <tr><td class="date-col">2</td><td><a class="bible-link" href="https://bible.com/bible/139/psa.135.4-12.CUNPSS" target="_blank">詩一三五4-12</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.7.CUNPSS" target="_blank">詩7</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.3-4.CUNPSS" target="_blank">代上3-4</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊48(1,2,4)</td></tr>
+          <tr><td class="date-col">3</td><td><a class="bible-link" href="https://bible.com/bible/139/jon.1.11-16.CUNPSS" target="_blank">拿一11-16</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.8.CUNPSS" target="_blank">詩8</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.5-6.CUNPSS" target="_blank">代上5-6</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊44</td></tr>
+          <tr><td class="date-col">4</td><td><a class="bible-link" href="https://bible.com/bible/139/dan.4.34-37.CUNPSS" target="_blank">但四34-37</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.9.CUNPSS" target="_blank">詩9</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.7-8.CUNPSS" target="_blank">代上7-8</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊54</td></tr>
+          <tr><td class="date-col">5</td><td><a class="bible-link" href="https://bible.com/bible/139/job.42.2-5.CUNPSS" target="_blank">伯四十二2-5</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.10.CUNPSS" target="_blank">詩10</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.9-10.CUNPSS" target="_blank">代上9-10</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊57</td></tr>
+          <tr><td class="date-col">6</td><td><a class="bible-link" href="https://bible.com/bible/139/isa.46.8-10.CUNPSS" target="_blank">賽四十六8-10</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.11.CUNPSS" target="_blank">詩11</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.11-12.CUNPSS" target="_blank">代上11-12</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">11冊48</td></tr>
+          <tr><td class="date-col">7</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.1.3-5.CUNPSS" target="_blank">弗一3-5</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.12.CUNPSS" target="_blank">詩12</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.13-14.CUNPSS" target="_blank">代上13-14</a></td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本2冊109(1,2)</td></tr>
 
-      <!-- 7-16日：經文主題「衪可喜悅的旨意」，詩歌主題「赦免之恩」 -->
-      <tr class="group-header"><td colspan="4">（衪可喜悅的旨意 / 赦免之恩）</td></tr>
-      <tr><td class="date-col">8</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.1.6-10.CUNPSS" target="_blank">弗一6-10</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.13.CUNPSS" target="_blank">詩13</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.15-16.CUNPSS" target="_blank">代上15-16</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">13冊24(1,2)</td></tr>
-      <tr><td class="date-col">9</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.1.11-14.CUNPSS" target="_blank">弗一11-14</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.14.CUNPSS" target="_blank">詩14</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.17-18.CUNPSS" target="_blank">代上17-18</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">14冊33</td></tr>
-      <tr><td class="date-col">10</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.3.8-11.CUNPSS" target="_blank">弗三8-11</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.15.CUNPSS" target="_blank">詩15</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.19-20.CUNPSS" target="_blank">代上19-20</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊26</td></tr>
-      <tr><td class="date-col">11</td><td><a class="bible-link" href="https://bible.com/bible/139/rom.11.33-36.CUNPSS" target="_blank">羅十一33-36</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.16.CUNPSS" target="_blank">詩16</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.21-22.CUNPSS" target="_blank">代上21-22</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊70</td></tr>
-      <tr><td class="date-col">12</td><td><a class="bible-link" href="https://bible.com/bible/139/rom.12.1-2.CUNPSS" target="_blank">羅十二1-2</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.17.CUNPSS" target="_blank">詩17</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.23-24.CUNPSS" target="_blank">代上23-24</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊48(1,2)</td></tr>
-      <tr><td class="date-col">13</td><td><a class="bible-link" href="https://bible.com/bible/139/rom.16.25-27.CUNPSS" target="_blank">羅十六25-27</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.18.CUNPSS" target="_blank">詩18</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.25-26.CUNPSS" target="_blank">代上25-26</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊185(1,2,3)</td></tr>
-      <tr><td class="date-col">14</td><td><a class="bible-link" href="https://bible.com/bible/139/1th.5.15-18.CUNPSS" target="_blank">帖前五15-18</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.19.CUNPSS" target="_blank">詩19</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.27-28.CUNPSS" target="_blank">代上27-28</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊164</td></tr>
-      <tr><td class="date-col">15</td><td><a class="bible-link" href="https://bible.com/bible/139/rev.4.10-11.CUNPSS" target="_blank">啟四10-11</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.20.CUNPSS" target="_blank">詩20</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.29.CUNPSS" target="_blank">代上29</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊90(2,3,4)</td></tr>
-      <tr><td class="date-col">16</td><td><a class="bible-link" href="https://bible.com/bible/139/jas.1.16-18.CUNPSS" target="_blank">雅一16-18</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.21.CUNPSS" target="_blank">詩21</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.1-2.CUNPSS" target="_blank">代下1-2</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊90(6,8,9)</td></tr>
-      <tr><td class="date-col">17</td><td><a class="bible-link" href="https://bible.com/bible/139/mat.6.9-10.CUNPSS" target="_blank">太六9-10</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.22.CUNPSS" target="_blank">詩22</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.3-4.CUNPSS" target="_blank">代下3-4</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本2冊119(1,2,3)</td></tr>
-      <tr><td class="date-col">18</td><td><a class="bible-link" href="https://bible.com/bible/139/heb.10.3-7.CUNPSS" target="_blank">來十3-7</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.23.CUNPSS" target="_blank">詩23</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.5-6.CUNPSS" target="_blank">代下5-6</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊180(4,5,6)</td></tr>
-      <tr><td class="date-col">19</td><td><a class="bible-link" href="https://bible.com/bible/139/heb.10.8-12.CUNPSS" target="_blank">來十8-12</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.24.CUNPSS" target="_blank">詩24</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.7-8.CUNPSS" target="_blank">代下7-8</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊180(7,8,9)</td></tr>
-      <tr><td class="date-col">20</td><td><a class="bible-link" href="https://bible.com/bible/139/mat.7.18-22.CUNPSS" target="_blank">太七18-22</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.25.CUNPSS" target="_blank">詩25</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.9-10.CUNPSS" target="_blank">代下9-10</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊183</td></tr>
+          <tr class="group-header"><td colspan="4">（衪可喜悅的旨意 / 赦免之恩）</td></tr>
+          <tr><td class="date-col">8</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.1.6-10.CUNPSS" target="_blank">弗一6-10</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.13.CUNPSS" target="_blank">詩13</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.15-16.CUNPSS" target="_blank">代上15-16</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">13冊24(1,2)</td></tr>
+          <tr><td class="date-col">9</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.1.11-14.CUNPSS" target="_blank">弗一11-14</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.14.CUNPSS" target="_blank">詩14</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.17-18.CUNPSS" target="_blank">代上17-18</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">14冊33</td></tr>
+          <tr><td class="date-col">10</td><td><a class="bible-link" href="https://bible.com/bible/139/eph.3.8-11.CUNPSS" target="_blank">弗三8-11</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.15.CUNPSS" target="_blank">詩15</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.19-20.CUNPSS" target="_blank">代上19-20</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊26</td></tr>
+          <tr><td class="date-col">11</td><td><a class="bible-link" href="https://bible.com/bible/139/rom.11.33-36.CUNPSS" target="_blank">羅十一33-36</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.16.CUNPSS" target="_blank">詩16</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.21-22.CUNPSS" target="_blank">代上21-22</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊70</td></tr>
+          <tr><td class="date-col">12</td><td><a class="bible-link" href="https://bible.com/bible/139/rom.12.1-2.CUNPSS" target="_blank">羅十二1-2</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.17.CUNPSS" target="_blank">詩17</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.23-24.CUNPSS" target="_blank">代上23-24</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊48(1,2)</td></tr>
+          <tr><td class="date-col">13</td><td><a class="bible-link" href="https://bible.com/bible/139/rom.16.25-27.CUNPSS" target="_blank">羅十六25-27</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.18.CUNPSS" target="_blank">詩18</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.25-26.CUNPSS" target="_blank">代上25-26</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊185(1,2,3)</td></tr>
+          <tr><td class="date-col">14</td><td><a class="bible-link" href="https://bible.com/bible/139/1th.5.15-18.CUNPSS" target="_blank">帖前五15-18</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.19.CUNPSS" target="_blank">詩19</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.27-28.CUNPSS" target="_blank">代上27-28</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊164</td></tr>
+          <tr><td class="date-col">15</td><td><a class="bible-link" href="https://bible.com/bible/139/rev.4.10-11.CUNPSS" target="_blank">啟四10-11</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.20.CUNPSS" target="_blank">詩20</a> / <a class="bible-link" href="https://bible.com/bible/139/1ch.29.CUNPSS" target="_blank">代上29</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊90(2,3,4)</td></tr>
+          <tr><td class="date-col">16</td><td><a class="bible-link" href="https://bible.com/bible/139/jas.1.16-18.CUNPSS" target="_blank">雅一16-18</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.21.CUNPSS" target="_blank">詩21</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.1-2.CUNPSS" target="_blank">代下1-2</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊90(6,8,9)</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-      <!-- 21-27日：經文主題「主順從父神」，詩歌主題「與主聯合」 -->
-      <tr class="group-header"><td colspan="4">（主順從父神 / 與主聯合）</td></tr>
-      <tr><td class="date-col">21</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.4.31-34.CUNPSS" target="_blank">約四31-34</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.26.CUNPSS" target="_blank">詩26</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.11-12.CUNPSS" target="_blank">代下11-12</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本2冊54</td></tr>
-      <tr><td class="date-col">22</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.5.19-20.CUNPSS" target="_blank">約五19-20</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.27.CUNPSS" target="_blank">詩27</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.13-14.CUNPSS" target="_blank">代下13-14</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本2冊56</td></tr>
-      <tr><td class="date-col">23</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.5.30-32.CUNPSS" target="_blank">約五30-32</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.28.CUNPSS" target="_blank">詩28</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.15-16.CUNPSS" target="_blank">代下15-16</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊42</td></tr>
-      <tr><td class="date-col">24</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.6.32-35.CUNPSS" target="_blank">約六32-35</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.29.CUNPSS" target="_blank">詩29</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.17-18.CUNPSS" target="_blank">代下17-18</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊45(2,3)</td></tr>
-      <tr><td class="date-col">25</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.6.36-39.CUNPSS" target="_blank">約六36-39</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.30.CUNPSS" target="_blank">詩30</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.19-20.CUNPSS" target="_blank">代下19-20</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">13冊34</td></tr>
-      <tr><td class="date-col">26</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.7.15-18.CUNPSS" target="_blank">約七15-18</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.31.CUNPSS" target="_blank">詩31</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.21-22.CUNPSS" target="_blank">代下21-22</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊87(2,3)</td></tr>
-      <tr><td class="date-col">27</td><td><a class="bible-link" href="https://bible.com/bible/139/luk.22.39-43.CUNPSS" target="_blank">路廿二39-43</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.32.CUNPSS" target="_blank">詩32</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.23-24.CUNPSS" target="_blank">代下23-24</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本1冊91(1,3,6)</td></tr>
+    <!-- 右邊：17-31日 -->
+    <div class="table-half">
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">日</th>
+            <th>親近主默想 / 快讀進度</th>
+            <th class="topic-col">主題</th>
+            <th class="hymn-col">詩歌</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-header"><td colspan="4">（照神旨意行 / 赦免之恩）</td></tr>
+          <tr><td class="date-col">17</td><td><a class="bible-link" href="https://bible.com/bible/139/mat.6.9-10.CUNPSS" target="_blank">太六9-10</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.22.CUNPSS" target="_blank">詩22</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.3-4.CUNPSS" target="_blank">代下3-4</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本2冊119(1,2,3)</td></tr>
+          <tr><td class="date-col">18</td><td><a class="bible-link" href="https://bible.com/bible/139/heb.10.3-7.CUNPSS" target="_blank">來十3-7</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.23.CUNPSS" target="_blank">詩23</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.5-6.CUNPSS" target="_blank">代下5-6</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊180(4,5,6)</td></tr>
+          <tr><td class="date-col">19</td><td><a class="bible-link" href="https://bible.com/bible/139/heb.10.8-12.CUNPSS" target="_blank">來十8-12</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.24.CUNPSS" target="_blank">詩24</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.7-8.CUNPSS" target="_blank">代下7-8</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊180(7,8,9)</td></tr>
+          <tr><td class="date-col">20</td><td><a class="bible-link" href="https://bible.com/bible/139/mat.7.18-22.CUNPSS" target="_blank">太七18-22</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.25.CUNPSS" target="_blank">詩25</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.9-10.CUNPSS" target="_blank">代下9-10</a></td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊183</td></tr>
 
-      <!-- 28-31日：經文主題「順命的兒女」，詩歌主題「與主同坐天上」 -->
-      <tr class="group-header"><td colspan="4">（順命的兒女 / 與主同坐天上）</td></tr>
-      <tr><td class="date-col">28</td><td><a class="bible-link" href="https://bible.com/bible/139/luk.2.46-51.CUNPSS" target="_blank">路二46-51</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.33.CUNPSS" target="_blank">詩33</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.27-28.CUNPSS" target="_blank">代下27-28</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">合訂本1冊92(1,2,3)</td></tr>
-      <tr><td class="date-col">29</td><td><a class="bible-link" href="https://bible.com/bible/139/1pe.4.1-2.CUNPSS" target="_blank">彼前四1-2</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.34.CUNPSS" target="_blank">詩34</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.29-30.CUNPSS" target="_blank">代下29-30</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊50</td></tr>
-      <tr><td class="date-col">30</td><td><a class="bible-link" href="https://bible.com/bible/139/1pe.1.13-14.CUNPSS" target="_blank">彼前一13-14</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.35.CUNPSS" target="_blank">詩35</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.31-32.CUNPSS" target="_blank">代下31-32</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊53</td></tr>
-      <tr><td class="date-col">31</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.21.18-19.CUNPSS" target="_blank">約廿一18-19</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.36.CUNPSS" target="_blank">詩36</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.33-34.CUNPSS" target="_blank">代下33-34</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊54</td></tr>
-    </tbody>
-  </table>
+          <tr class="group-header"><td colspan="4">（主順從父神 / 與主聯合）</td></tr>
+          <tr><td class="date-col">21</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.4.31-34.CUNPSS" target="_blank">約四31-34</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.26.CUNPSS" target="_blank">詩26</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.11-12.CUNPSS" target="_blank">代下11-12</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本2冊54</td></tr>
+          <tr><td class="date-col">22</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.5.19-20.CUNPSS" target="_blank">約五19-20</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.27.CUNPSS" target="_blank">詩27</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.13-14.CUNPSS" target="_blank">代下13-14</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本2冊56</td></tr>
+          <tr><td class="date-col">23</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.5.30-32.CUNPSS" target="_blank">約五30-32</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.28.CUNPSS" target="_blank">詩28</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.15-16.CUNPSS" target="_blank">代下15-16</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊42</td></tr>
+          <tr><td class="date-col">24</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.6.32-35.CUNPSS" target="_blank">約六32-35</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.29.CUNPSS" target="_blank">詩29</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.17-18.CUNPSS" target="_blank">代下17-18</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊45(2,3)</td></tr>
+          <tr><td class="date-col">25</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.6.36-39.CUNPSS" target="_blank">約六36-39</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.30.CUNPSS" target="_blank">詩30</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.19-20.CUNPSS" target="_blank">代下19-20</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">13冊34</td></tr>
+          <tr><td class="date-col">26</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.7.15-18.CUNPSS" target="_blank">約七15-18</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.31.CUNPSS" target="_blank">詩31</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.21-22.CUNPSS" target="_blank">代下21-22</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊87(2,3)</td></tr>
+          <tr><td class="date-col">27</td><td><a class="bible-link" href="https://bible.com/bible/139/luk.22.39-43.CUNPSS" target="_blank">路廿二39-43</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.32.CUNPSS" target="_blank">詩32</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.23-24.CUNPSS" target="_blank">代下23-24</a></td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本1冊91(1,3,6)</td></tr>
+
+          <tr class="group-header"><td colspan="4">（順命的兒女 / 與主同坐天上）</td></tr>
+          <tr><td class="date-col">28</td><td><a class="bible-link" href="https://bible.com/bible/139/luk.2.46-51.CUNPSS" target="_blank">路二46-51</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.33.CUNPSS" target="_blank">詩33</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.27-28.CUNPSS" target="_blank">代下27-28</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">合訂本1冊92(1,2,3)</td></tr>
+          <tr><td class="date-col">29</td><td><a class="bible-link" href="https://bible.com/bible/139/1pe.4.1-2.CUNPSS" target="_blank">彼前四1-2</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.34.CUNPSS" target="_blank">詩34</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.29-30.CUNPSS" target="_blank">代下29-30</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊50</td></tr>
+          <tr><td class="date-col">30</td><td><a class="bible-link" href="https://bible.com/bible/139/1pe.1.13-14.CUNPSS" target="_blank">彼前一13-14</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.35.CUNPSS" target="_blank">詩35</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.31-32.CUNPSS" target="_blank">代下31-32</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊53</td></tr>
+          <tr><td class="date-col">31</td><td><a class="bible-link" href="https://bible.com/bible/139/jhn.21.18-19.CUNPSS" target="_blank">約廿一18-19</a> / <a class="bible-link" href="https://bible.com/bible/139/psa.36.CUNPSS" target="_blank">詩36</a> / <a class="bible-link" href="https://bible.com/bible/139/2ch.33-34.CUNPSS" target="_blank">代下33-34</a></td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊54</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
 </div>
 
 </body>
