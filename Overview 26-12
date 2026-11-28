@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12月讀經唱詩表 - 神的旨意 · 恩典重重叠叠</title>
+<style>
+  :root {
+    --purple-dark: #673AB7; 
+    --purple-main: #9575CD; 
+    --purple-light: #EDE7F6;
+    --purple-bg: #F4F0FA;
+    --text-main: #333;
+    --text-muted: #666;
+    --border-color: #D1C4E9;
+  }
+  body {
+    font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background-color: var(--purple-bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(149, 117, 205, 0.15);
+    overflow: hidden;
+    padding-bottom: 20px;
+  }
+  
+  /* 頂部標題 */
+  .header {
+    background-color: var(--purple-dark);
+    color: #fff;
+    text-align: center;
+    padding: 12px 15px; 
+    margin-bottom: 15px;
+  }
+  .header h1 { margin: 0 0 5px 0; font-size: 22px; }
+  .header p { margin: 0; font-size: 14px; opacity: 0.95; }
+  
+  /* 左右說明文字區塊 */
+  .info-wrapper {
+    display: flex;
+    gap: 15px;
+    padding: 0 15px 15px 15px;
+  }
+  .info-box {
+    flex: 1;
+    background-color: var(--purple-light);
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--purple-dark);
+    border-left: 4px solid var(--purple-dark);
+    line-height: 1.6;
+  }
+  .info-box strong {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .info-box p {
+    margin: 0 0 4px 0;
+  }
+  .info-box ul {
+    margin: 4px 0 0 0;
+    padding-left: 18px;
+  }
+
+  /* 左右並排嘅表格設定 */
+  .tables-wrapper {
+    display: flex;
+    gap: 15px;
+    padding: 0 15px;
+  }
+  .table-half {
+    flex: 1;
+    width: 50%;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px; 
+    table-layout: fixed; 
+  }
+  th {
+    background-color: var(--purple-light);
+    color: var(--purple-dark);
+    padding: 10px 4px;
+    border-bottom: 2px solid var(--purple-dark);
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  td {
+    padding: 9px 4px; 
+    border-bottom: 1px dashed var(--border-color);
+    vertical-align: middle;
+  }
+  
+  .group-header {
+    background-color: var(--purple-main);
+    color: #fff;
+    font-weight: bold;
+  }
+  .group-header td {
+    padding: 6px 8px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  
+  .date-col { width: 8%; text-align: center; font-weight: bold; color: var(--purple-dark); }
+  .reading-col { width: 45%; } 
+  .topic-col { width: 20%; text-align: center; color: var(--purple-main); font-style: italic; font-size: 13px; }
+  .hymn-col { width: 27%; text-align: right; color: var(--purple-dark); font-weight: bold; padding-right: 10px; }
+  
+  /* 手機版自動變返上下排 */
+  @media (max-width: 1024px) {
+    .info-wrapper { flex-direction: column; }
+    .tables-wrapper { flex-direction: column; padding: 0 10px; }
+    .table-half { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>12月讀經唱詩表 · 神的旨意 · 恩典重重叠叠</h1>
+    <p>2026年12月 · 快讀：詩篇 6-36、歷代志上、下 （請自行對照實體聖經及詩歌冊）</p>
+  </div>
+
+  <!-- 左右說明文字區塊 -->
+  <div class="info-wrapper">
+    <div class="info-box">
+      <strong>早上親主TEAM讀經表 - 神的旨意</strong>
+      <p>快讀：詩篇 6-36、歷代志上、下</p>
+      <p>此讀經表只作參考，各親近主Team或個人可因應需要作出調整。</p>
+      <p>(1/ 建議B/S聖經時找住一個重點主題，集中去默想及隨從聖靈引導發展默想，並向主作出回應敬拜)</p>
+      <p>*另建議可抽其他時間快讀︰詩篇 6-36、歷代志上、下 及至少一節雅歌</p>
+    </div>
+    <div class="info-box">
+      <strong>早上親主TEAM唱詩表 - 恩典重重叠叠</strong>
+      <p>此唱詩表只作參考，各親近主Team可因應需要作出調整。</p>
+      <p>(2/ 每天除唱鑽石詩歌外，以下詩歌供參考作Team敬拜)</p>
+    </div>
+  </div>
+
+  <div class="tables-wrapper">
+    
+    <!-- 左邊：1-16日 -->
+    <div class="table-half">
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">日</th>
+            <th class="reading-col">親近主默想 / 快讀進度</th>
+            <th class="topic-col">詩歌主題</th>
+            <th class="hymn-col">詩歌</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-header"><td colspan="4">（隨己意行作萬事的神 / 主恩豐富）</td></tr>
+          <tr><td class="date-col">1</td><td>詩一一五1-8 / 詩6 / 代上1-2</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊53(1,2,3)</td></tr>
+          <tr><td class="date-col">2</td><td>詩一三五4-12 / 詩7 / 代上3-4</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊48(1,2,4)</td></tr>
+          <tr><td class="date-col">3</td><td>拿一11-16 / 詩8 / 代上5-6</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊44</td></tr>
+          <tr><td class="date-col">4</td><td>但四34-37 / 詩9 / 代上7-8</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊54</td></tr>
+          <tr><td class="date-col">5</td><td>伯四十二2-5 / 詩10 / 代上9-10</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本1冊57</td></tr>
+          <tr><td class="date-col">6</td><td>賽四十六8-10 / 詩11 / 代上11-12</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">11冊48</td></tr>
+          <tr><td class="date-col">7</td><td>弗一3-5 / 詩12 / 代上13-14</td><td class="topic-col">(主恩豐富)</td><td class="hymn-col">合訂本2冊109(1,2)</td></tr>
+
+          <tr class="group-header"><td colspan="4">（衪可喜悅的旨意 / 赦免之恩）</td></tr>
+          <tr><td class="date-col">8</td><td>弗一6-10 / 詩13 / 代上15-16</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">13冊24(1,2)</td></tr>
+          <tr><td class="date-col">9</td><td>弗一11-14 / 詩14 / 代上17-18</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">14冊33</td></tr>
+          <tr><td class="date-col">10</td><td>弗三8-11 / 詩15 / 代上19-20</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊26</td></tr>
+          <tr><td class="date-col">11</td><td>羅十一33-36 / 詩16 / 代上21-22</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊70</td></tr>
+          <tr><td class="date-col">12</td><td>羅十二1-2 / 詩17 / 代上23-24</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">21冊48(1,2)</td></tr>
+          <tr><td class="date-col">13</td><td>羅十六25-27 / 詩18 / 代上25-26</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊185(1,2,3)</td></tr>
+          <tr><td class="date-col">14</td><td>帖前五15-18 / 詩19 / 代上27-28</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊164</td></tr>
+          <tr><td class="date-col">15</td><td>啟四10-11 / 詩20 / 代上29</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊90(2,3,4)</td></tr>
+          <tr><td class="date-col">16</td><td>雅一16-18 / 詩21 / 代下1-2</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊90(6,8,9)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 右邊：17-31日 -->
+    <div class="table-half">
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">日</th>
+            <th class="reading-col">親近主默想 / 快讀進度</th>
+            <th class="topic-col">詩歌主題</th>
+            <th class="hymn-col">詩歌</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-header"><td colspan="4">（照神旨意行 / 赦免之恩）</td></tr>
+          <tr><td class="date-col">17</td><td>太六9-10 / 詩22 / 代下3-4</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本2冊119(1,2,3)</td></tr>
+          <tr><td class="date-col">18</td><td>來十3-7 / 詩23 / 代下5-6</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊180(4,5,6)</td></tr>
+          <tr><td class="date-col">19</td><td>來十8-12 / 詩24 / 代下7-8</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊180(7,8,9)</td></tr>
+          <tr><td class="date-col">20</td><td>太七18-22 / 詩25 / 代下9-10</td><td class="topic-col">(赦免之恩)</td><td class="hymn-col">合訂本1冊183</td></tr>
+
+          <tr class="group-header"><td colspan="4">（主順從父神 / 與主聯合）</td></tr>
+          <tr><td class="date-col">21</td><td>約四31-34 / 詩26 / 代下11-12</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本2冊54</td></tr>
+          <tr><td class="date-col">22</td><td>約五19-20 / 詩27 / 代下13-14</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本2冊56</td></tr>
+          <tr><td class="date-col">23</td><td>約五30-32 / 詩28 / 代下15-16</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊42</td></tr>
+          <tr><td class="date-col">24</td><td>約六32-35 / 詩29 / 代下17-18</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊45(2,3)</td></tr>
+          <tr><td class="date-col">25</td><td>約六36-39 / 詩30 / 代下19-20</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">13冊34</td></tr>
+          <tr><td class="date-col">26</td><td>約七15-18 / 詩31 / 代下21-22</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">17冊87(2,3)</td></tr>
+          <tr><td class="date-col">27</td><td>路廿二39-43 / 詩32 / 代下23-24</td><td class="topic-col">(與主聯合)</td><td class="hymn-col">合訂本1冊91(1,3,6)</td></tr>
+
+          <tr class="group-header"><td colspan="4">（順命的兒女 / 與主同坐天上）</td></tr>
+          <tr><td class="date-col">28</td><td>路二46-51 / 詩33 / 代下27-28</td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">合訂本1冊92(1,2,3)</td></tr>
+          <tr><td class="date-col">29</td><td>彼前四1-2 / 詩34 / 代下29-30</td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊50</td></tr>
+          <tr><td class="date-col">30</td><td>彼前一13-14 / 詩35 / 代下31-32</td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊53</td></tr>
+          <tr><td class="date-col">31</td><td>約廿一18-19 / 詩36 / 代下33-34</td><td class="topic-col">(與主同坐天上)</td><td class="hymn-col">12冊54</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
