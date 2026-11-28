@@ -1,301 +1,230 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>早上親主team讀經表</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            padding: 20px;
-            width: 100%;
-            max-width: 500px;
-        }
-        h1 {
-            font-size: 20px;
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            font-size: 14px;
-            color: #7f8c8d;
-            margin-bottom: 20px;
-        }
-        .date-picker {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-        .progress-container {
-            background-color: #e0e0e0;
-            border-radius: 10px;
-            height: 20px;
-            margin-bottom: 10px;
-            overflow: hidden;
-        }
-        .progress-bar {
-            height: 100%;
-            background-color: #27ae60;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-        .progress-text {
-            text-align: right;
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-        .daily-card {
-            background-color: #f9fbfd;
-            border: 1px solid #e1e8ed;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .day-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2980b9;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .theme-tag {
-            font-size: 13px;
-            background-color: #e67e22;
-            color: #fff;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-left: 10px;
-            font-weight: bold;
-            box-shadow: 0 2px 4px rgba(230, 126, 34, 0.3);
-        }
-        .verses {
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
-        .book-ref {
-            font-size: 14px;
-            color: #e67e22;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            background-color: #e8f8f5;
-            padding: 15px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .checkbox-container input {
-            width: 24px;
-            height: 24px;
-            margin-right: 15px;
-            cursor: pointer;
-        }
-        .checkbox-label {
-            font-size: 16px;
-            color: #16a085;
-            font-weight: bold;
-            cursor: pointer;
-            user-select: none;
-        }
-        .completed .verses, .completed .book-ref {
-            text-decoration: line-through;
-            color: #bdc3c7;
-        }
-        .gateway-btn {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 8px 12px;
-            background-color: #e8f8f5;
-            color: #16a085;
-            border: 1px solid #16a085;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            transition: all 0.2s;
-        }
-        .gateway-btn:active {
-            background-color: #16a085;
-            color: #fff;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12月讀經唱詩表 - 神的旨意 · 恩典重重叠叠</title>
+<style>
+  :root {
+    --purple-dark: #4A148C;
+    --purple-main: #6A1B9A;
+    --purple-light: #E1BEE7;
+    --purple-bg: #F3E5F5;
+    --text-main: #333;
+    --text-muted: #666;
+    --border-color: #CE93D8;
+  }
+  body {
+    font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background-color: var(--purple-bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(106, 27, 154, 0.15);
+    overflow: hidden;
+  }
+  .header {
+    background-color: var(--purple-dark);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+  }
+  .header h1 { margin: 0 0 10px 0; font-size: 24px; }
+  .header p { margin: 5px 0; font-size: 14px; opacity: 0.9; }
+  
+  .tables-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+  }
+  .table-section {
+    flex: 1;
+    min-width: 300px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .section-title {
+    background-color: var(--purple-light);
+    color: var(--purple-dark);
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background-color: #f8f0fb;
+    color: var(--purple-dark);
+    padding: 8px 4px;
+    border-bottom: 2px solid var(--border-color);
+    text-align: left;
+  }
+  td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  .group-header {
+    background-color: var(--purple-main);
+    color: #fff;
+    font-weight: bold;
+  }
+  .group-header td {
+    padding: 6px 8px;
+  }
+  
+  a {
+    color: var(--purple-main);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--purple-main);
+  }
+  a:hover { color: var(--purple-dark); border-bottom-style: solid; }
+  
+  .date-col { width: 40px; text-align: center; font-weight: bold; }
+  .topic-col { color: var(--text-muted); font-style: italic; font-size: 12px; }
+  
+  @media (max-width: 768px) {
+    .tables-wrapper { flex-direction: column; }
+  }
+</style>
 </head>
 <body>
 
 <div class="container">
-    <h1>享受耶和華的複名</h1>
-    <div class="subtitle">早上親主team讀經表</div>
-    
-    <input type="date" id="datePicker" class="date-picker">
-    
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
-    </div>
-    <div class="progress-text" id="progressText">本月進度：0% (0/31)</div>
+  <div class="header">
+    <h1>12月讀經唱詩表 · 神的旨意 · 恩典重重叠叠</h1>
+    <p>2026年12月 · 快讀：詩篇 6-36、歷代志上、下</p>
+    <p>（點按經文開聖經內文，點按詩歌開電子詩歌冊）</p>
+  </div>
 
-    <div class="daily-card" id="dailyCard">
-        <div class="day-title" id="dayTitle">第 1 日</div>
-        <div class="verses" id="versesText">載入中...</div>
-        <div class="book-ref" id="bookRef"></div>
-        
-        <label class="checkbox-container">
-            <input type="checkbox" id="completeCheckbox">
-            <span class="checkbox-label">我已完成今日讀經</span>
-        </label>
+  <div class="tables-wrapper">
+    <!-- 左邊：讀經表 -->
+    <div class="table-section">
+      <div class="section-title">早上親主TEAM讀經表 - 神的旨意</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">日</th>
+            <th>親近主默想</th>
+            <th>快讀進度</th>
+            <th class="topic-col">主題</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-header"><td colspan="4">（隨己意行作萬事的神）</td></tr>
+          <tr><td class="date-col">1</td><td><a href="https://bible.com/bible/139/psa.115.1-8.CUNPSS" target="_blank">詩一一五1-8</a> / <a href="https://bible.com/bible/139/psa.6.CUNPSS" target="_blank">詩6</a> / <a href="https://bible.com/bible/139/1ch.1-2.CUNPSS" target="_blank">代上1-2</a></td><td>詩6、代上1-2</td><td class="topic-col">（隨己意行）</td></tr>
+          <tr><td class="date-col">2</td><td><a href="https://bible.com/bible/139/psa.135.4-12.CUNPSS" target="_blank">詩一三五4-12</a> / <a href="https://bible.com/bible/139/psa.7.CUNPSS" target="_blank">詩7</a> / <a href="https://bible.com/bible/139/1ch.3-4.CUNPSS" target="_blank">代上3-4</a></td><td>詩7、代上3-4</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">3</td><td><a href="https://bible.com/bible/139/jon.1.11-16.CUNPSS" target="_blank">拿一11-16</a> / <a href="https://bible.com/bible/139/psa.8.CUNPSS" target="_blank">詩8</a> / <a href="https://bible.com/bible/139/1ch.5-6.CUNPSS" target="_blank">代上5-6</a></td><td>詩8、代上5-6</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">4</td><td><a href="https://bible.com/bible/139/dan.4.34-37.CUNPSS" target="_blank">但四34-37</a> / <a href="https://bible.com/bible/139/psa.9.CUNPSS" target="_blank">詩9</a> / <a href="https://bible.com/bible/139/1ch.7-8.CUNPSS" target="_blank">代上7-8</a></td><td>詩9、代上7-8</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">5</td><td><a href="https://bible.com/bible/139/job.42.2-5.CUNPSS" target="_blank">伯四十二2-5</a> / <a href="https://bible.com/bible/139/psa.10.CUNPSS" target="_blank">詩10</a> / <a href="https://bible.com/bible/139/1ch.9-10.CUNPSS" target="_blank">代上9-10</a></td><td>詩10、代上9-10</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">6</td><td><a href="https://bible.com/bible/139/isa.46.8-10.CUNPSS" target="_blank">賽四十六8-10</a> / <a href="https://bible.com/bible/139/psa.11.CUNPSS" target="_blank">詩11</a> / <a href="https://bible.com/bible/139/1ch.11-12.CUNPSS" target="_blank">代上11-12</a></td><td>詩11、代上11-12</td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="4">（衪可喜悅的旨意）</td></tr>
+          <tr><td class="date-col">7</td><td><a href="https://bible.com/bible/139/eph.1.3-5.CUNPSS" target="_blank">弗一3-5</a> / <a href="https://bible.com/bible/139/psa.12.CUNPSS" target="_blank">詩12</a> / <a href="https://bible.com/bible/139/1ch.13-14.CUNPSS" target="_blank">代上13-14</a></td><td>詩12、代上13-14</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">8</td><td><a href="https://bible.com/bible/139/eph.1.6-10.CUNPSS" target="_blank">弗一6-10</a> / <a href="https://bible.com/bible/139/psa.13.CUNPSS" target="_blank">詩13</a> / <a href="https://bible.com/bible/139/1ch.15-16.CUNPSS" target="_blank">代上15-16</a></td><td>詩13、代上15-16</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">9</td><td><a href="https://bible.com/bible/139/eph.1.11-14.CUNPSS" target="_blank">弗一11-14</a> / <a href="https://bible.com/bible/139/psa.14.CUNPSS" target="_blank">詩14</a> / <a href="https://bible.com/bible/139/1ch.17-18.CUNPSS" target="_blank">代上17-18</a></td><td>詩14、代上17-18</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">10</td><td><a href="https://bible.com/bible/139/eph.3.8-11.CUNPSS" target="_blank">弗三8-11</a> / <a href="https://bible.com/bible/139/psa.15.CUNPSS" target="_blank">詩15</a> / <a href="https://bible.com/bible/139/1ch.19-20.CUNPSS" target="_blank">代上19-20</a></td><td>詩15、代上19-20</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">11</td><td><a href="https://bible.com/bible/139/rom.11.33-36.CUNPSS" target="_blank">羅十一33-36</a> / <a href="https://bible.com/bible/139/psa.16.CUNPSS" target="_blank">詩16</a> / <a href="https://bible.com/bible/139/1ch.21-22.CUNPSS" target="_blank">代上21-22</a></td><td>詩16、代上21-22</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">12</td><td><a href="https://bible.com/bible/139/rom.12.1-2.CUNPSS" target="_blank">羅十二1-2</a> / <a href="https://bible.com/bible/139/psa.17.CUNPSS" target="_blank">詩17</a> / <a href="https://bible.com/bible/139/1ch.23-24.CUNPSS" target="_blank">代上23-24</a></td><td>詩17、代上23-24</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">13</td><td><a href="https://bible.com/bible/139/rom.16.25-27.CUNPSS" target="_blank">羅十六25-27</a> / <a href="https://bible.com/bible/139/psa.18.CUNPSS" target="_blank">詩18</a> / <a href="https://bible.com/bible/139/1ch.25-26.CUNPSS" target="_blank">代上25-26</a></td><td>詩18、代上25-26</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">14</td><td><a href="https://bible.com/bible/139/1th.5.15-18.CUNPSS" target="_blank">帖前五15-18</a> / <a href="https://bible.com/bible/139/psa.19.CUNPSS" target="_blank">詩19</a> / <a href="https://bible.com/bible/139/1ch.27-28.CUNPSS" target="_blank">代上27-28</a></td><td>詩19、代上27-28</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">15</td><td><a href="https://bible.com/bible/139/rev.4.10-11.CUNPSS" target="_blank">啟四10-11</a> / <a href="https://bible.com/bible/139/psa.20.CUNPSS" target="_blank">詩20</a> / <a href="https://bible.com/bible/139/1ch.29.CUNPSS" target="_blank">代上29</a></td><td>詩20、代上29</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">16</td><td><a href="https://bible.com/bible/139/jas.1.16-18.CUNPSS" target="_blank">雅一16-18</a> / <a href="https://bible.com/bible/139/psa.21.CUNPSS" target="_blank">詩21</a> / <a href="https://bible.com/bible/139/2ch.1-2.CUNPSS" target="_blank">代下1-2</a></td><td>詩21、代下1-2</td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="4">（照神旨意行）</td></tr>
+          <tr><td class="date-col">17</td><td><a href="https://bible.com/bible/139/mat.6.9-10.CUNPSS" target="_blank">太六9-10</a> / <a href="https://bible.com/bible/139/psa.22.CUNPSS" target="_blank">詩22</a> / <a href="https://bible.com/bible/139/2ch.3-4.CUNPSS" target="_blank">代下3-4</a></td><td>詩22、代下3-4</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">18</td><td><a href="https://bible.com/bible/139/heb.10.3-7.CUNPSS" target="_blank">來十3-7</a> / <a href="https://bible.com/bible/139/psa.23.CUNPSS" target="_blank">詩23</a> / <a href="https://bible.com/bible/139/2ch.5-6.CUNPSS" target="_blank">代下5-6</a></td><td>詩23、代下5-6</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">19</td><td><a href="https://bible.com/bible/139/heb.10.8-12.CUNPSS" target="_blank">來十8-12</a> / <a href="https://bible.com/bible/139/psa.24.CUNPSS" target="_blank">詩24</a> / <a href="https://bible.com/bible/139/2ch.7-8.CUNPSS" target="_blank">代下7-8</a></td><td>詩24、代下7-8</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">20</td><td><a href="https://bible.com/bible/139/mat.7.18-22.CUNPSS" target="_blank">太七18-22</a> / <a href="https://bible.com/bible/139/psa.25.CUNPSS" target="_blank">詩25</a> / <a href="https://bible.com/bible/139/2ch.9-10.CUNPSS" target="_blank">代下9-10</a></td><td>詩25、代下9-10</td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="4">（主順從父神）</td></tr>
+          <tr><td class="date-col">21</td><td><a href="https://bible.com/bible/139/jhn.4.31-34.CUNPSS" target="_blank">約四31-34</a> / <a href="https://bible.com/bible/139/psa.26.CUNPSS" target="_blank">詩26</a> / <a href="https://bible.com/bible/139/2ch.11-12.CUNPSS" target="_blank">代下11-12</a></td><td>詩26、代下11-12</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">22</td><td><a href="https://bible.com/bible/139/jhn.5.19-20.CUNPSS" target="_blank">約五19-20</a> / <a href="https://bible.com/bible/139/psa.27.CUNPSS" target="_blank">詩27</a> / <a href="https://bible.com/bible/139/2ch.13-14.CUNPSS" target="_blank">代下13-14</a></td><td>詩27、代下13-14</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">23</td><td><a href="https://bible.com/bible/139/jhn.5.30-32.CUNPSS" target="_blank">約五30-32</a> / <a href="https://bible.com/bible/139/psa.28.CUNPSS" target="_blank">詩28</a> / <a href="https://bible.com/bible/139/2ch.15-16.CUNPSS" target="_blank">代下15-16</a></td><td>詩28、代下15-16</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">24</td><td><a href="https://bible.com/bible/139/jhn.6.32-35.CUNPSS" target="_blank">約六32-35</a> / <a href="https://bible.com/bible/139/psa.29.CUNPSS" target="_blank">詩29</a> / <a href="https://bible.com/bible/139/2ch.17-18.CUNPSS" target="_blank">代下17-18</a></td><td>詩29、代下17-18</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">25</td><td><a href="https://bible.com/bible/139/jhn.6.36-39.CUNPSS" target="_blank">約六36-39</a> / <a href="https://bible.com/bible/139/psa.30.CUNPSS" target="_blank">詩30</a> / <a href="https://bible.com/bible/139/2ch.19-20.CUNPSS" target="_blank">代下19-20</a></td><td>詩30、代下19-20</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">26</td><td><a href="https://bible.com/bible/139/jhn.7.15-18.CUNPSS" target="_blank">約七15-18</a> / <a href="https://bible.com/bible/139/psa.31.CUNPSS" target="_blank">詩31</a> / <a href="https://bible.com/bible/139/2ch.21-22.CUNPSS" target="_blank">代下21-22</a></td><td>詩31、代下21-22</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">27</td><td><a href="https://bible.com/bible/139/luk.22.39-43.CUNPSS" target="_blank">路廿二39-43</a> / <a href="https://bible.com/bible/139/psa.32.CUNPSS" target="_blank">詩32</a> / <a href="https://bible.com/bible/139/2ch.23-24.CUNPSS" target="_blank">代下23-24</a></td><td>詩32、代下23-24</td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="4">（順命的兒女）</td></tr>
+          <tr><td class="date-col">28</td><td><a href="https://bible.com/bible/139/luk.2.46-51.CUNPSS" target="_blank">路二46-51</a> / <a href="https://bible.com/bible/139/psa.33.CUNPSS" target="_blank">詩33</a> / <a href="https://bible.com/bible/139/2ch.27-28.CUNPSS" target="_blank">代下27-28</a></td><td>詩33、代下27-28</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">29</td><td><a href="https://bible.com/bible/139/1pe.4.1-2.CUNPSS" target="_blank">彼前四1-2</a> / <a href="https://bible.com/bible/139/psa.34.CUNPSS" target="_blank">詩34</a> / <a href="https://bible.com/bible/139/2ch.29-30.CUNPSS" target="_blank">代下29-30</a></td><td>詩34、代下29-30</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">30</td><td><a href="https://bible.com/bible/139/1pe.1.13-14.CUNPSS" target="_blank">彼前一13-14</a> / <a href="https://bible.com/bible/139/psa.35.CUNPSS" target="_blank">詩35</a> / <a href="https://bible.com/bible/139/2ch.31-32.CUNPSS" target="_blank">代下31-32</a></td><td>詩35、代下31-32</td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">31</td><td><a href="https://bible.com/bible/139/jhn.21.18-19.CUNPSS" target="_blank">約廿一18-19</a> / <a href="https://bible.com/bible/139/psa.36.CUNPSS" target="_blank">詩36</a> / <a href="https://bible.com/bible/139/2ch.33-34.CUNPSS" target="_blank">代下33-34</a></td><td>詩36、代下33-34</td><td class="topic-col"></td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <!-- 右邊：唱詩表 -->
+    <div class="table-section">
+      <div class="section-title">早上親主TEAM唱詩表 - 恩典重重叠叠</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">日</th>
+            <th>詩歌編號</th>
+            <th class="topic-col">主題</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-header"><td colspan="3">（主耶穌基督的恩典）</td></tr>
+          <tr><td class="date-col">1</td><td><a href="https://www.hkchurch.org/hymns/53" target="_blank">合訂本1冊53(1,2,3)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">2</td><td><a href="https://www.hkchurch.org/hymns/48" target="_blank">合訂本1冊48(1,2,4)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">3</td><td><a href="https://www.hkchurch.org/hymns/44" target="_blank">合訂本1冊44</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">4</td><td><a href="https://www.hkchurch.org/hymns/54" target="_blank">合訂本1冊54</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">5</td><td><a href="https://www.hkchurch.org/hymns/57" target="_blank">合訂本1冊57</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">6</td><td><a href="https://www.hkchurch.org/hymns/48" target="_blank">11冊48</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">7</td><td><a href="https://www.hkchurch.org/hymns/109" target="_blank">合訂本2冊109(1,2)</a></td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="3">（赦免之恩）</td></tr>
+          <tr><td class="date-col">8</td><td><a href="https://www.hkchurch.org/hymns/24" target="_blank">13冊24(1,2)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">9</td><td><a href="https://www.hkchurch.org/hymns/33" target="_blank">14冊33</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">10</td><td><a href="https://www.hkchurch.org/hymns/26" target="_blank">21冊26</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">11</td><td><a href="https://www.hkchurch.org/hymns/70" target="_blank">21冊70</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">12</td><td><a href="https://www.hkchurch.org/hymns/48" target="_blank">21冊48(1,2)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">13</td><td><a href="https://www.hkchurch.org/hymns/185" target="_blank">合訂本1冊185(1,2,3)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">14</td><td><a href="https://www.hkchurch.org/hymns/164" target="_blank">合訂本1冊164</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">15</td><td><a href="https://www.hkchurch.org/hymns/90" target="_blank">合訂本1冊90(2,3,4)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">16</td><td><a href="https://www.hkchurch.org/hymns/90" target="_blank">合訂本1冊90(6,8,9)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">17</td><td><a href="https://www.hkchurch.org/hymns/119" target="_blank">合訂本2冊119(1,2,3)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">18</td><td><a href="https://www.hkchurch.org/hymns/180" target="_blank">合訂本1冊180(4,5,6)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">19</td><td><a href="https://www.hkchurch.org/hymns/180" target="_blank">合訂本1冊180(7,8,9)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">20</td><td><a href="https://www.hkchurch.org/hymns/183" target="_blank">合訂本1冊183</a></td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="3">（與主聯合）</td></tr>
+          <tr><td class="date-col">21</td><td><a href="https://www.hkchurch.org/hymns/54" target="_blank">合訂本2冊54</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">22</td><td><a href="https://www.hkchurch.org/hymns/56" target="_blank">合訂本2冊56</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">23</td><td><a href="https://www.hkchurch.org/hymns/42" target="_blank">17冊42</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">24</td><td><a href="https://www.hkchurch.org/hymns/45" target="_blank">17冊45(2,3)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">25</td><td><a href="https://www.hkchurch.org/hymns/34" target="_blank">13冊34</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">26</td><td><a href="https://www.hkchurch.org/hymns/87" target="_blank">17冊87(2,3)</a></td><td class="topic-col"></td></tr>
+
+          <tr class="group-header"><td colspan="3">（與主同坐天上）</td></tr>
+          <tr><td class="date-col">27</td><td><a href="https://www.hkchurch.org/hymns/91" target="_blank">合訂本1冊91(1,3,6)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">28</td><td><a href="https://www.hkchurch.org/hymns/92" target="_blank">合訂本1冊92(1,2,3)</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">29</td><td><a href="https://www.hkchurch.org/hymns/50" target="_blank">12冊50</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">30</td><td><a href="https://www.hkchurch.org/hymns/53" target="_blank">12冊53</a></td><td class="topic-col"></td></tr>
+          <tr><td class="date-col">31</td><td><a href="https://www.hkchurch.org/hymns/54" target="_blank">12冊54</a></td><td class="topic-col"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
-<script>
-    // 資料已 100% 根據原圖核對，並修正 27 號為「啟七」
-    const schedule = {
-        1: { verses: "出三 13-15 / 詩 99 / 士 9-10", book: "合1冊 150", url: "https://www.biblegateway.com/passage/?search=出埃及記+3:13-15,詩篇+99,士師記+9-10&version=CUV" },
-        2: { verses: "太一 20-23 / 詩 100 / 士 11-12", book: "耶和華拯救 12冊 50", url: "https://www.biblegateway.com/passage/?search=馬太福音+1:20-23,詩篇+100,士師記+11-12&version=CUV", theme: "耶和華拯救" },
-        3: { verses: "提後一 9-10 / 詩 101 / 士 13-14", book: "12冊 53", url: "https://www.biblegateway.com/passage/?search=提摩太後書+1:9-10,詩篇+101,士師記+13-14&version=CUV" },
-        4: { verses: "林後一 10-12 / 詩 102 / 士 15-16", book: "合1冊 151", url: "https://www.biblegateway.com/passage/?search=哥林多後書+1:10-12,詩篇+102,士師記+15-16&version=CUV" },
-        5: { verses: "腓一 9-11 / 詩 103 / 士 17-18", book: "合1冊 149", url: "https://www.biblegateway.com/passage/?search=腓立比書+1:9-11,詩篇+103,士師記+17-18&version=CUV" },
-        6: { verses: "創廿二 11-14 / 詩 104 / 士 19-20", book: "耶和華以勒 合1冊 90(1-3)", url: "https://www.biblegateway.com/passage/?search=創世記+22:11-14,詩篇+104,士師記+19-20&version=CUV", theme: "耶和華以勒" },
-        7: { verses: "約一 29-32 / 詩 105 / 士 21", book: "合1冊 90(5-7)", url: "https://www.biblegateway.com/passage/?search=約翰福音+1:29-32,詩篇+105,士師記+21&version=CUV" },
-        8: { verses: "林前五 6-8 / 詩 106 / 得 1-2", book: "合1冊 161 基督在神右邊", url: "https://www.biblegateway.com/passage/?search=哥林多前書+5:6-8,詩篇+106,路得記+1-2&version=CUV" },
-        9: { verses: "腓四 18-20 / 詩 107 / 得 3-4", book: "合1冊 95", url: "https://www.biblegateway.com/passage/?search=腓立比書+4:18-20,詩篇+107,路得記+3-4&version=CUV" },
-        10: { verses: "出十五 22-26 / 詩 108 / 撒上 1-", book: "耶和華羅非 13冊 56", url: "https://www.biblegateway.com/passage/?search=出埃及記+15:22-26,詩篇+108,撒母耳記上+1&version=CUV", theme: "耶和華羅非" },
-        11: { verses: "太八 14-17 / 詩 109 / 撒上 3-4", book: "合1冊 50 與主成一靈", url: "https://www.biblegateway.com/passage/?search=馬太福音+8:14-17,詩篇+109,撒母耳記上+3-4&version=CUV" },
-        12: { verses: "太九 10-13 / 詩 110 / 撒上 5-6", book: "合1冊 92", url: "https://www.biblegateway.com/passage/?search=馬太福音+9:10-13,詩篇+110,撒母耳記上+5-6&version=CUV" },
-        13: { verses: "出十七 8-15 / 詩 111 / 撒上 7-8", book: "耶和華尼西 合1冊 91 (1,3,6)", url: "https://www.biblegateway.com/passage/?search=出埃及記+17:8-15,詩篇+111,撒母耳記上+7-8&version=CUV", theme: "耶和華尼西" },
-        14: { verses: "林前十五 55-58 / 詩 112 / 撒上 9-10", book: "11冊 91", url: "https://www.biblegateway.com/passage/?search=哥林多前書+15:55-58,詩篇+112,撒母耳記上+9-10&version=CUV" },
-        15: { verses: "羅八 37-39 / 詩 113 / 撒上 11-12", book: "12冊 55", url: "https://www.biblegateway.com/passage/?search=羅馬書+8:37-39,詩篇+113,撒母耳記上+11-12&version=CUV" },
-        16: { verses: "啟十二 9-11 / 詩 114 / 撒上 13-14", book: "13冊 18", url: "https://www.biblegateway.com/passage/?search=啟示錄+12:9-11,詩篇+114,撒母耳記上+13-14&version=CUV" },
-        17: { verses: "士六 21-24 / 詩 115 / 撒上 15-16", book: "耶和華沙龍 13冊 34", url: "https://www.biblegateway.com/passage/?search=士師記+6:21-24,詩篇+115,撒母耳記上+15-16&version=CUV", theme: "耶和華沙龍" },
-        18: { verses: "弗二 14-17 / 詩 116 / 撒上 17-18", book: "17冊 42", url: "https://www.biblegateway.com/passage/?search=以弗所書+2:14-17,詩篇+116,撒母耳記上+17-18&version=CUV" },
-        19: { verses: "約十四 27-30 / 詩 117 / 撒上 19-20", book: "16冊 6 基督是我們的生命", url: "https://www.biblegateway.com/passage/?search=約翰福音+14:27-30,詩篇+117,撒母耳記上+19-20&version=CUV" },
-        20: { verses: "約十六 32-33 / 詩 118 / 撒上 21-22", book: "12冊 49", url: "https://www.biblegateway.com/passage/?search=約翰福音+16:32-33,詩篇+118,撒母耳記上+21-22&version=CUV" },
-        21: { verses: "耶廿三 5-6 / 詩 119:1-32 / 撒上 23-24", book: "耶和華齊根努 13冊 82", url: "https://www.biblegateway.com/passage/?search=耶利米書+23:5-6,詩篇+119:1-32,撒母耳記上+23-24&version=CUV", theme: "耶和華齊根努" },
-        22: { verses: "林前一 28-31 / 詩 119:33-64 / 撒上 25-26", book: "合2冊 39", url: "https://www.biblegateway.com/passage/?search=哥林多前書+1:28-31,詩篇+119:33-64,撒母耳記上+25-26&version=CUV", theme: "耶和華齊根努" },
-        23: { verses: "腓三 9-11 / 詩 119:65-96 / 撒上 27-28", book: "合1冊 137", url: "https://www.biblegateway.com/passage/?search=腓立比書+3:9-11,詩篇+119:65-96,撒母耳記上+27-28&version=CUV", theme: "耶和華齊根努" },
-        24: { verses: "林後五 20-21 / 詩 119:97-128 / 撒上 29-30", book: "合1冊 155", url: "https://www.biblegateway.com/passage/?search=哥林多後書+5:20-21,詩篇+119:97-128,撒母耳記上+29-30&version=CUV", theme: "耶和華齊根努" },
-        25: { verses: "詩廿三 1-6 / 詩 119:129-176 / 撒上 31", book: "耶和華羅以 合2冊 74", url: "https://www.biblegateway.com/passage/?search=詩篇+23:1-6,詩篇+119:129-176,撒母耳記上+31&version=CUV", theme: "耶和華羅以" },
-        26: { verses: "約十 11-14 / 詩 120 / 撒下 1-2", book: "15冊 72 一同顯現在榮耀裡", url: "https://www.biblegateway.com/passage/?search=約翰福音+10:11-14,詩篇+120,撒母耳記下+1-2&version=CUV", theme: "耶和華羅以" },
-        27: { verses: "啟七 13-17 / 詩 121 / 撒下 3-4", book: "16冊 46 (3,4)", url: "https://www.biblegateway.com/passage/?search=啟示錄+7:13-17,詩篇+121,撒母耳記下+3-4&version=CUV", theme: "耶和華羅以" },
-        28: { verses: "結四六 4-11 / 詩 122 / 撒下 5-6", book: "耶和華沙瑪 11冊 205", url: "https://www.biblegateway.com/passage/?search=以西結書+46:4-11,詩篇+122,撒母耳記下+5-6&version=CUV", theme: "耶和華沙瑪" },
-        29: { verses: "創廿八 15-17 / 詩 123 / 撒下 7-8", book: "16冊 53", url: "https://www.biblegateway.com/passage/?search=創世記+28:15-17,詩篇+123,撒母耳記下+7-8&version=CUV" },
-        30: { verses: "詩四八 8-14 / 詩 124 / 撒下 9-10", book: "耶和華示巴奧 合2冊 160", url: "https://www.biblegateway.com/passage/?search=詩篇+48:8-14,詩篇+124,撒母耳記下+9-10&version=CUV", theme: "耶和華示巴奧" },
-        31: { verses: "詩八四 1-8 / 詩 125 / 撒下 11-12", book: "合2冊 163(3-5)", url: "https://www.biblegateway.com/passage/?search=詩篇+84:1-8,詩篇+125,撒母耳記下+11-12&version=CUV" }
-    };
-
-    const datePicker = document.getElementById('datePicker');
-    const dayTitle = document.getElementById('dayTitle');
-    const versesText = document.getElementById('versesText');
-    const bookRef = document.getElementById('bookRef');
-    const completeCheckbox = document.getElementById('completeCheckbox');
-    const dailyCard = document.getElementById('dailyCard');
-    const progressBar = document.getElementById('progressBar');
-    const progressText = document.getElementById('progressText');
-
-    const today = new Date();
-    const currentYear = today.getFullYear();
-    const currentMonth = String(today.getMonth() + 1).padStart(2, '0');
-    const currentDay = String(today.getDate()).padStart(2, '0');
-    datePicker.value = `${currentYear}-${currentMonth}-${currentDay}`;
-
-    function getStorageKey(dateStr) {
-        return 'bible_record_' + dateStr;
-    }
-
-    function updateProgress(year, month) {
-        let completedCount = 0;
-        const daysInMonth = new Date(year, month, 0).getDate();
-        const totalDays = Math.min(daysInMonth, 31);
-
-        for (let i = 1; i <= totalDays; i++) {
-            const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-            if (localStorage.getItem(getStorageKey(dateStr)) === 'true') {
-                completedCount++;
-            }
-        }
-
-        const percentage = Math.round((completedCount / totalDays) * 100);
-        progressBar.style.width = percentage + '%';
-        progressText.innerText = `本月進度：${percentage}% (${completedCount}/${totalDays})`;
-    }
-
-    function loadDayData(dateStr) {
-        const dateObj = new Date(dateStr);
-        const day = dateObj.getDate();
-        const year = dateObj.getFullYear();
-        const month = dateObj.getMonth() + 1;
-
-        if (day > 31) return;
-
-        const data = schedule[day];
-        if (data) {
-            const themeHtml = data.theme ? `<span class="theme-tag">${data.theme}</span>` : '';
-            dayTitle.innerHTML = `第 ${day} 日 ${themeHtml}`;
-            
-            versesText.innerHTML = `
-                ${data.verses}
-                <br>
-                <a href="${data.url}" target="_blank" class="gateway-btn">📖 點擊打開 Gateway Bible</a>
-            `;
-            bookRef.innerText = data.book;
-        }
-
-        const isCompleted = localStorage.getItem(getStorageKey(dateStr)) === 'true';
-        completeCheckbox.checked = isCompleted;
-        
-        if (isCompleted) {
-            dailyCard.classList.add('completed');
-        } else {
-            dailyCard.classList.remove('completed');
-        }
-
-        updateProgress(year, month);
-    }
-
-    datePicker.addEventListener('change', (e) => {
-        loadDayData(e.target.value);
-    });
-
-    completeCheckbox.addEventListener('change', (e) => {
-        const dateStr = datePicker.value;
-        if (e.target.checked) {
-            localStorage.setItem(getStorageKey(dateStr), 'true');
-            dailyCard.classList.add('completed');
-        } else {
-            localStorage.removeItem(getStorageKey(dateStr));
-            dailyCard.classList.remove('completed');
-        }
-        
-        const dateObj = new Date(dateStr);
-        updateProgress(dateObj.getFullYear(), dateObj.getMonth() + 1);
-    });
-
-    loadDayData(datePicker.value);
-
-</script>
 </body>
 </html>
