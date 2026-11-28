@@ -32,7 +32,7 @@
     padding-bottom: 20px;
   }
   
-  /* 頂部標題 */
+  /* 頂部標題 (只保留原本嗰句) */
   .header {
     background-color: var(--purple-dark);
     color: #fff;
@@ -59,17 +59,12 @@
     border-left: 4px solid var(--purple-dark);
     line-height: 1.6;
   }
-  .info-box strong {
-    font-size: 14px;
-    display: block;
-    margin-bottom: 5px;
-  }
+  /* 因為左邊刪咗標題，而家啲字可以對齊 */
   .info-box p {
-    margin: 0 0 4px 0;
+    margin: 0 0 6px 0;
   }
-  .info-box ul {
-    margin: 4px 0 0 0;
-    padding-left: 18px;
+  .info-box p:last-child {
+    margin-bottom: 0;
   }
 
   /* 左右並排嘅表格設定 */
@@ -131,22 +126,20 @@
 <body>
 
 <div class="container">
+  <!-- Header 刪除咗多餘嗰句，保留原本標題 -->
   <div class="header">
     <h1>12月讀經唱詩表 · 神的旨意 · 恩典重重叠叠</h1>
     <p>2026年12月 · 快讀：詩篇 6-36、歷代志上、下 （請自行對照實體聖經及詩歌冊）</p>
   </div>
 
-  <!-- 左右說明文字區塊 -->
+  <!-- 左右說明文字區塊 (左邊已刪除標題同快讀) -->
   <div class="info-wrapper">
     <div class="info-box">
-      <strong>早上親主TEAM讀經表 - 神的旨意</strong>
-      <p>快讀：詩篇 6-36、歷代志上、下</p>
       <p>此讀經表只作參考，各親近主Team或個人可因應需要作出調整。</p>
       <p>(1/ 建議B/S聖經時找住一個重點主題，集中去默想及隨從聖靈引導發展默想，並向主作出回應敬拜)</p>
       <p>*另建議可抽其他時間快讀︰詩篇 6-36、歷代志上、下 及至少一節雅歌</p>
     </div>
     <div class="info-box">
-      <strong>早上親主TEAM唱詩表 - 恩典重重叠叠</strong>
       <p>此唱詩表只作參考，各親近主Team可因應需要作出調整。</p>
       <p>(2/ 每天除唱鑽石詩歌外，以下詩歌供參考作Team敬拜)</p>
     </div>
