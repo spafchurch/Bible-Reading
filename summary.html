@@ -6,7 +6,6 @@
 <title>12月讀經唱詩表 - 神的旨意 · 恩典重重叠叠</title>
 <style>
   :root {
-    /* 調淺咗嘅紫色系列，冇咁刺眼 */
     --purple-dark: #673AB7; 
     --purple-main: #9575CD; 
     --purple-light: #EDE7F6;
@@ -32,27 +31,32 @@
     overflow: hidden;
     padding-bottom: 20px;
   }
+  
+  /* 縮細 Header */
   .header {
     background-color: var(--purple-dark);
     color: #fff;
     text-align: center;
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 12px 15px; /* 減細上下留白 */
+    margin-bottom: 15px;
   }
-  .header h1 { margin: 0 0 10px 0; font-size: 24px; }
+  .header h1 { 
+    margin: 0 0 5px 0; 
+    font-size: 22px; 
+  }
   
-  /* 紅框字體放大少少 */
+  /* 兩行合併做一行 */
   .header p { 
-    margin: 6px 0; 
-    font-size: 16px; 
+    margin: 0; 
+    font-size: 14px; 
     opacity: 0.95; 
   }
   
   /* 左右並排嘅設定 */
   .tables-wrapper {
     display: flex;
-    gap: 20px;
-    padding: 0 20px;
+    gap: 15px;
+    padding: 0 15px;
   }
   .table-half {
     flex: 1;
@@ -62,8 +66,8 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
-    table-layout: fixed; /* 強制固定欄闊 */
+    font-size: 14px; /* 字體加大 */
+    table-layout: fixed; 
   }
   th {
     background-color: var(--purple-light);
@@ -72,9 +76,10 @@
     border-bottom: 2px solid var(--purple-dark);
     text-align: left;
     font-weight: bold;
+    font-size: 14px;
   }
   td {
-    padding: 8px 4px;
+    padding: 10px 4px; /* 加高少少行距 */
     border-bottom: 1px dashed var(--border-color);
     vertical-align: middle;
   }
@@ -86,15 +91,15 @@
     font-weight: bold;
   }
   .group-header td {
-    padding: 6px 8px;
-    font-size: 13px;
+    padding: 8px;
+    font-size: 14px;
     letter-spacing: 0.5px;
   }
   
-  /* 強制設定每一欄嘅百份比寬度，保證左右排版一致 */
+  /* 欄位闊度分配 */
   .date-col { width: 8%; text-align: center; font-weight: bold; color: var(--purple-dark); }
   .reading-col { width: 45%; } 
-  .topic-col { width: 20%; text-align: center; color: var(--purple-main); font-style: italic; font-size: 12px; }
+  .topic-col { width: 20%; text-align: center; color: var(--purple-main); font-style: italic; font-size: 13px; }
   .hymn-col { width: 27%; text-align: right; color: var(--purple-dark); font-weight: bold; padding-right: 10px; }
   
   /* 手機版自動變返上下排 */
@@ -109,8 +114,8 @@
 <div class="container">
   <div class="header">
     <h1>12月讀經唱詩表 · 神的旨意 · 恩典重重叠叠</h1>
-    <p>2026年12月 · 快讀：詩篇 6-36、歷代志上、下</p>
-    <p>（請自行對照實體聖經及詩歌冊）</p>
+    <!-- 已合併為一行 -->
+    <p>2026年12月 · 快讀：詩篇 6-36、歷代志上、下 （請自行對照實體聖經及詩歌冊）</p>
   </div>
 
   <div class="tables-wrapper">
