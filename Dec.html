@@ -74,12 +74,8 @@
     box-shadow: 0 3px 10px rgba(106, 27, 154, 0.08);
     margin: 0 auto 15px; max-width: 600px;
     overflow: hidden; border: 1px solid var(--border);
+    /* 預設用 CSS 隱藏，但會被 JS 強制覆蓋 */
     display: none; 
-  }
-  
-  /* 用 display: block 強制顯示 */
-  .card.show {
-    display: block !important;
   }
 
   .card.completed {
@@ -141,7 +137,6 @@
 </div>
 
 <div id="checklist">
-  <!-- 卡片內容保持不變，省略以節省空間，請直接複製之前嘅卡片 HTML -->
   <!-- Day 1 -->
   <div class="card" id="day-1" data-date="1">
     <div class="card-header"><span class="date-text">12月1日 星期二</span></div>
@@ -486,6 +481,11 @@
 </div>
 
 <script>
+  // 阻止瀏覽器自動還原舊有嘅捲動位置
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   const checkboxes = document.querySelectorAll('.task-checkbox');
   const progressText = document.getElementById('progress-text');
   const progressBar = document.getElementById('progress-bar');
@@ -536,7 +536,7 @@
     });
   }
 
-  // 5. 切換顯示邊一日嘅卡片 (強制使用 style.display)
+  // 5. 切換顯示邊一日嘅卡片 (用 style.display 強制控制)
   function showCard(day) {
     cards.forEach(card => {
       if (card.getAttribute('data-date') === day) {
@@ -545,8 +545,6 @@
         card.style.display = 'none';
       }
     });
-    // 切換日子時，將畫面捲返最頂
-    window.scrollTo(0, 0);
   }
 
   // 6. 綁定 Checkbox 事件
@@ -562,8 +560,8 @@
     showCard(this.value);
   });
 
-  // 8. 頁面載入時強制執行 (加入 setTimeout 確保瀏覽器已完成還原)
-  function init() {
+  // 8. 頁面載入時強制執行
+  window.onload = function() {
     loadProgress();
 
     const today = new Date();
@@ -578,7 +576,7 @@
 
     const hasDefaultCard = document.getElementById('day-' + defaultDay);
     
-    // 用 setTimeout 延遲 0.1 秒，避開瀏覽器嘅自動還原機制
+    // 用 setTimeout 延遲少少，確保 DOM 完全準備好
     setTimeout(function() {
       if (hasDefaultCard) {
         dateSelect.value = defaultDay;
@@ -587,11 +585,11 @@
         dateSelect.value = "1";
         showCard("1");
       }
-    }, 100);
-  }
-
-  window.addEventListener('load', init);
-
+      
+      // 強制將畫面捲到最頂
+      window.scrollTo(0, 0);
+    }, 50);
+  };
 </script>
 
 </body>
