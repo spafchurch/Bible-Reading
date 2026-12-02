@@ -20,8 +20,9 @@
     background-color: var(--bg);
     color: var(--text-dark);
     margin: 0;
-    padding: 15px;
-    padding-top: 100px; /* 預留頂部空間 */
+    /* 減少頂部留白，預留空間俾 fixed 嘅頂部欄 */
+    padding: 10px; 
+    padding-top: 85px; 
     line-height: 1.5;
   }
 
@@ -42,12 +43,12 @@
   
   .progress-wrapper {
     width: 100%;
-    max-width: 800px;
+    max-width: 600px;
     margin-bottom: 10px;
   }
   .progress-text {
     display: flex; justify-content: space-between;
-    font-size: 13px; color: var(--primary); font-weight: bold; margin-bottom: 5px;
+    font-size: 14px; color: var(--primary); font-weight: bold; margin-bottom: 5px;
   }
   .progress-bar-bg { background: #E0E0E0; height: 8px; border-radius: 4px; overflow: hidden; }
   .progress-bar-fill {
@@ -61,7 +62,7 @@
     align-items: center;
     gap: 10px;
     background: var(--primary-light);
-    padding: 5px 15px;
+    padding: 8px 15px;
     border-radius: 20px;
   }
   .date-nav label {
@@ -87,21 +88,15 @@
     border-radius: 10px;
     box-shadow: 0 3px 10px rgba(106, 27, 154, 0.08);
     margin: 0 auto 15px;
-    max-width: 800px;
+    max-width: 600px;
     overflow: hidden;
     border: 1px solid var(--border);
-    display: none; /* 預設隱藏所有卡片 */
+    display: none; /* 預設隱藏，由 JS 控制顯示 */
   }
   
-  /* 只有加上 active class 嘅卡片才會顯示 */
-  .card.active {
-    display: block;
-    animation: fadeIn 0.3s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* 顯示該日卡片 */
+  .card.show {
+    display: block !important;
   }
 
   .card.completed {
@@ -565,9 +560,10 @@
   function showCard(day) {
     cards.forEach(card => {
       if (card.getAttribute('data-date') === day) {
-        card.classList.add('active');
+        // 用 .show class 嚟強制顯示
+        card.classList.add('show');
       } else {
-        card.classList.remove('active');
+        card.classList.remove('show');
       }
     });
     // 切換日子時，將畫面捲返最頂
@@ -587,23 +583,21 @@
     showCard(this.value);
   });
 
-  // 8. 頁面載入時自動執行
-  document.addEventListener('DOMContentLoaded', () => {
+  // 8. 頁面載入時自動執行 (修正版，確保一定顯示)
+  function init() {
     loadProgress();
 
-    // 預設顯示今日 (如果係12月，就自動跳去今日；如果唔係12月，就預設1號)
     const today = new Date();
-    const currentMonth = today.getMonth() + 1; // 0-indexed
+    const currentMonth = today.getMonth() + 1; 
     const currentDay = today.getDate();
 
     let defaultDay = 1;
     if (currentMonth === 12) {
       defaultDay = currentDay;
-      // 如果今日係12月，但日子大於31，就設做31
       if (defaultDay > 31) defaultDay = 31;
     }
 
-    // 檢查該日有冇卡片（例如2月冇30號）
+    // 確保個選單有呢一日
     const hasDefaultCard = document.getElementById('day-' + defaultDay);
     if (hasDefaultCard) {
       dateSelect.value = defaultDay;
@@ -612,7 +606,11 @@
       dateSelect.value = "1";
       showCard("1");
     }
-  });
+  }
+
+  // 確保 HTML 載入完先執行
+  window.addEventListener('load', init);
+
 </script>
 
 </body>
