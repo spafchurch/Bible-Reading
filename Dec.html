@@ -20,64 +20,55 @@
     background-color: var(--bg);
     color: var(--text-dark);
     margin: 0;
-    padding: 10px; 
-    padding-top: 85px; 
-    line-height: 1.5;
+    padding: 15px;
+    line-height: 1.6;
   }
 
-  .top-bar {
-    position: fixed;
-    top: 0; left: 0; width: 100%;
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(5px);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    z-index: 1000;
-    padding: 10px 15px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .progress-wrapper {
-    width: 100%;
+  /* 頂部資訊區塊 (模仿 Kimi 風格) */
+  .header-box {
     max-width: 600px;
-    margin-bottom: 10px;
+    margin: 0 auto 15px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
   }
-  .progress-text {
-    display: flex; justify-content: space-between;
-    font-size: 14px; color: var(--primary); font-weight: bold; margin-bottom: 5px;
-  }
-  .progress-bar-bg { background: #E0E0E0; height: 8px; border-radius: 4px; overflow: hidden; }
-  .progress-bar-fill {
-    background: linear-gradient(90deg, var(--secondary), var(--primary));
-    height: 100%; width: 0%; transition: width 0.3s ease;
-  }
+  .header-box h1 { color: var(--primary); margin: 0 0 10px; font-size: 24px; }
+  .header-box h2 { color: var(--primary); margin: 0 0 5px; font-size: 18px; font-weight: normal; }
+  .header-box p { color: var(--text-gray); margin: 5px 0; font-size: 14px; }
+  .header-box .highlight { color: var(--secondary); font-weight: bold; }
 
-  .date-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--primary-light);
-    padding: 8px 15px;
-    border-radius: 20px;
+  /* 進度統計區塊 */
+  .stats-box {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   }
-  .date-nav label { font-size: 14px; font-weight: bold; color: var(--primary); }
-  .date-nav select {
-    padding: 5px 10px; border-radius: 10px; border: 1px solid var(--primary);
-    background: white; color: var(--primary); font-weight: bold; font-size: 14px;
-    cursor: pointer; outline: none;
+  .stats-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .stats-title span:first-child { font-size: 16px; font-weight: bold; color: var(--text-dark); }
+  .stats-title span:last-child { font-size: 24px; font-weight: bold; color: var(--primary); }
+  
+  .progress-bar-bg { background: #E0E0E0; height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 10px; }
+  .progress-bar-fill { background: linear-gradient(90deg, var(--secondary), var(--primary)); height: 100%; width: 0%; transition: width 0.3s ease; }
+  
+  .stats-detail { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-gray); margin-bottom: 15px; }
+  .btn-clear {
+    background: transparent; color: var(--text-gray); border: 1px solid var(--border);
+    padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 13px;
   }
+  .btn-clear:active { background: #f0f0f0; }
 
+  /* 每日卡片 */
   .card {
     background: var(--card-bg); border-radius: 10px;
     box-shadow: 0 3px 10px rgba(106, 27, 154, 0.08);
     margin: 0 auto 15px; max-width: 600px;
     overflow: hidden; border: 1px solid var(--border);
-    /* 預設用 CSS 隱藏，但會被 JS 強制覆蓋 */
-    display: none; 
   }
-
   .card.completed {
     border-color: var(--primary-light);
     background-color: #fcfaff;
@@ -121,24 +112,34 @@
 </head>
 <body>
 
-<div class="top-bar">
-  <div class="progress-wrapper">
-    <div class="progress-text">
-      <span>本月總進度</span>
-      <span id="progress-text">0 / 124 項</span>
-    </div>
-    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+<!-- 頂部資訊 -->
+<div class="header-box">
+  <h1>DECEMBER 2026 · DAILY BREAD</h1>
+  <h2>神的旨意 · 恩典重重叠叠</h2>
+  <p>2026年12月 · 每日讀經三段 + 唱詩一首 · 共 124 項</p>
+  <p>快讀：詩篇 6–36 ／ 歷代志上下</p>
+  <p class="highlight">點按經節開聖經內文 (和合本・繁體)</p>
+  <p class="highlight">點按詩歌開歌詞 (香港神的教會)</p>
+</div>
+
+<!-- 進度統計 -->
+<div class="stats-box">
+  <div class="stats-title">
+    <span>本月進度</span>
+    <span id="progress-percent">0%</span>
   </div>
-  
-  <div class="date-nav">
-    <label for="date-select">📅 選擇日期：</label>
-    <select id="date-select"></select>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+  <div class="stats-detail">
+    <span id="progress-text">已完成 0 / 124 項</span>
+    <span id="days-text">0 / 31 天</span>
   </div>
+  <button class="btn-clear" onclick="clearAll()">清除全部紀錄</button>
 </div>
 
 <div id="checklist">
+
   <!-- Day 1 -->
-  <div class="card" id="day-1" data-date="1">
+  <div class="card" id="day-1">
     <div class="card-header"><span class="date-text">12月1日 星期二</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d1-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm%20115%3A1-8&version=CUV" target="_blank">詩篇 一一五1-8</a> (隨己意行作萬事的神)</div></div>
@@ -149,7 +150,7 @@
   </div>
 
   <!-- Day 2 -->
-  <div class="card" id="day-2" data-date="2">
+  <div class="card" id="day-2">
     <div class="card-header"><span class="date-text">12月2日 星期三</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d2-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Psalm%20135%3A4-12&version=CUV" target="_blank">詩篇 一三五4-12</a></div></div>
@@ -160,7 +161,7 @@
   </div>
 
   <!-- Day 3 -->
-  <div class="card" id="day-3" data-date="3">
+  <div class="card" id="day-3">
     <div class="card-header"><span class="date-text">12月3日 星期四</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d3-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Jonah%201%3A11-16&version=CUV" target="_blank">約拿書 一11-16</a></div></div>
@@ -171,7 +172,7 @@
   </div>
 
   <!-- Day 4 -->
-  <div class="card" id="day-4" data-date="4">
+  <div class="card" id="day-4">
     <div class="card-header"><span class="date-text">12月4日 星期五</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d4-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Daniel%204%3A34-37&version=CUV" target="_blank">但以理書 四34-37</a></div></div>
@@ -182,7 +183,7 @@
   </div>
 
   <!-- Day 5 -->
-  <div class="card" id="day-5" data-date="5">
+  <div class="card" id="day-5">
     <div class="card-header"><span class="date-text">12月5日 星期六</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d5-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Job%2042%3A2-5&version=CUV" target="_blank">約伯記 四十二2-5</a></div></div>
@@ -193,7 +194,7 @@
   </div>
 
   <!-- Day 6 -->
-  <div class="card" id="day-6" data-date="6">
+  <div class="card" id="day-6">
     <div class="card-header"><span class="date-text">12月6日 星期日</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d6-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Isaiah%2046%3A8-10&version=CUV" target="_blank">以賽亞書 四十六8-10</a></div></div>
@@ -204,7 +205,7 @@
   </div>
 
   <!-- Day 7 -->
-  <div class="card" id="day-7" data-date="7">
+  <div class="card" id="day-7">
     <div class="card-header"><span class="date-text">12月7日 星期一</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d7-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A3-5&version=CUV" target="_blank">以弗所書 一3-5</a> (衪可喜悅的旨意)</div></div>
@@ -215,7 +216,7 @@
   </div>
 
   <!-- Day 8 -->
-  <div class="card" id="day-8" data-date="8">
+  <div class="card" id="day-8">
     <div class="card-header"><span class="date-text">12月8日 星期二</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d8-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A6-10&version=CUV" target="_blank">以弗所書 一6-10</a></div></div>
@@ -226,7 +227,7 @@
   </div>
 
   <!-- Day 9 -->
-  <div class="card" id="day-9" data-date="9">
+  <div class="card" id="day-9">
     <div class="card-header"><span class="date-text">12月9日 星期三</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d9-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A11-14&version=CUV" target="_blank">以弗所書 一11-14</a></div></div>
@@ -237,7 +238,7 @@
   </div>
 
   <!-- Day 10 -->
-  <div class="card" id="day-10" data-date="10">
+  <div class="card" id="day-10">
     <div class="card-header"><span class="date-text">12月10日 星期四</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d10-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Ephesians%203%3A8-11&version=CUV" target="_blank">以弗所書 三8-11</a></div></div>
@@ -248,7 +249,7 @@
   </div>
 
   <!-- Day 11 -->
-  <div class="card" id="day-11" data-date="11">
+  <div class="card" id="day-11">
     <div class="card-header"><span class="date-text">12月11日 星期五</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d11-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Romans%2011%3A33-36&version=CUV" target="_blank">羅馬書 十一33-36</a></div></div>
@@ -259,7 +260,7 @@
   </div>
 
   <!-- Day 12 -->
-  <div class="card" id="day-12" data-date="12">
+  <div class="card" id="day-12">
     <div class="card-header"><span class="date-text">12月12日 星期六</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d12-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Romans%2012%3A1-2&version=CUV" target="_blank">羅馬書 十二1-2</a></div></div>
@@ -270,7 +271,7 @@
   </div>
 
   <!-- Day 13 -->
-  <div class="card" id="day-13" data-date="13">
+  <div class="card" id="day-13">
     <div class="card-header"><span class="date-text">12月13日 星期日</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d13-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Romans%2016%3A25-27&version=CUV" target="_blank">羅馬書 十六25-27</a></div></div>
@@ -281,7 +282,7 @@
   </div>
 
   <!-- Day 14 -->
-  <div class="card" id="day-14" data-date="14">
+  <div class="card" id="day-14">
     <div class="card-header"><span class="date-text">12月14日 星期一</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d14-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A15-18&version=CUV" target="_blank">帖撒羅尼迦前書 五15-18</a></div></div>
@@ -292,7 +293,7 @@
   </div>
 
   <!-- Day 15 -->
-  <div class="card" id="day-15" data-date="15">
+  <div class="card" id="day-15">
     <div class="card-header"><span class="date-text">12月15日 星期二</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d15-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Revelation%204%3A10-11&version=CUV" target="_blank">啟示錄 四10-11</a></div></div>
@@ -303,7 +304,7 @@
   </div>
 
   <!-- Day 16 -->
-  <div class="card" id="day-16" data-date="16">
+  <div class="card" id="day-16">
     <div class="card-header"><span class="date-text">12月16日 星期三</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d16-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=James%201%3A16-18&version=CUV" target="_blank">雅各書 一16-18</a></div></div>
@@ -314,7 +315,7 @@
   </div>
 
   <!-- Day 17 -->
-  <div class="card" id="day-17" data-date="17">
+  <div class="card" id="day-17">
     <div class="card-header"><span class="date-text">12月17日 星期四</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d17-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Matthew%206%3A9-10&version=CUV" target="_blank">馬太福音 六9-10</a> (照神旨意行)</div></div>
@@ -325,7 +326,7 @@
   </div>
 
   <!-- Day 18 -->
-  <div class="card" id="day-18" data-date="18">
+  <div class="card" id="day-18">
     <div class="card-header"><span class="date-text">12月18日 星期五</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d18-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Hebrews%2010%3A3-7&version=CUV" target="_blank">希伯來書 十3-7</a></div></div>
@@ -336,7 +337,7 @@
   </div>
 
   <!-- Day 19 -->
-  <div class="card" id="day-19" data-date="19">
+  <div class="card" id="day-19">
     <div class="card-header"><span class="date-text">12月19日 星期六</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d19-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Hebrews%2010%3A8-12&version=CUV" target="_blank">希伯來書 十8-12</a></div></div>
@@ -347,7 +348,7 @@
   </div>
 
   <!-- Day 20 -->
-  <div class="card" id="day-20" data-date="20">
+  <div class="card" id="day-20">
     <div class="card-header"><span class="date-text">12月20日 星期日</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d20-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Matthew%207%3A18-22&version=CUV" target="_blank">馬太福音 七18-22</a></div></div>
@@ -358,7 +359,7 @@
   </div>
 
   <!-- Day 21 -->
-  <div class="card" id="day-21" data-date="21">
+  <div class="card" id="day-21">
     <div class="card-header"><span class="date-text">12月21日 星期一</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d21-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%204%3A31-34&version=CUV" target="_blank">約翰福音 四31-34</a> (主順從父神)</div></div>
@@ -369,7 +370,7 @@
   </div>
 
   <!-- Day 22 -->
-  <div class="card" id="day-22" data-date="22">
+  <div class="card" id="day-22">
     <div class="card-header"><span class="date-text">12月22日 星期二</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d22-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%205%3A19-20&version=CUV" target="_blank">約翰福音 五19-20</a></div></div>
@@ -380,7 +381,7 @@
   </div>
 
   <!-- Day 23 -->
-  <div class="card" id="day-23" data-date="23">
+  <div class="card" id="day-23">
     <div class="card-header"><span class="date-text">12月23日 星期三</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d23-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%205%3A30-32&version=CUV" target="_blank">約翰福音 五30-32</a></div></div>
@@ -391,7 +392,7 @@
   </div>
 
   <!-- Day 24 -->
-  <div class="card" id="day-24" data-date="24">
+  <div class="card" id="day-24">
     <div class="card-header"><span class="date-text">12月24日 星期四</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d24-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%206%3A32-35&version=CUV" target="_blank">約翰福音 六32-35</a></div></div>
@@ -402,7 +403,7 @@
   </div>
 
   <!-- Day 25 -->
-  <div class="card" id="day-25" data-date="25">
+  <div class="card" id="day-25">
     <div class="card-header"><span class="date-text">12月25日 星期五</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d25-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%206%3A36-39&version=CUV" target="_blank">約翰福音 六36-39</a></div></div>
@@ -413,7 +414,7 @@
   </div>
 
   <!-- Day 26 -->
-  <div class="card" id="day-26" data-date="26">
+  <div class="card" id="day-26">
     <div class="card-header"><span class="date-text">12月26日 星期六</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d26-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%207%3A15-18&version=CUV" target="_blank">約翰福音 七15-18</a></div></div>
@@ -424,7 +425,7 @@
   </div>
 
   <!-- Day 27 -->
-  <div class="card" id="day-27" data-date="27">
+  <div class="card" id="day-27">
     <div class="card-header"><span class="date-text">12月27日 星期日</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d27-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Luke%2022%3A39-43&version=CUV" target="_blank">路加福音 廿二39-43</a></div></div>
@@ -435,7 +436,7 @@
   </div>
 
   <!-- Day 28 -->
-  <div class="card" id="day-28" data-date="28">
+  <div class="card" id="day-28">
     <div class="card-header"><span class="date-text">12月28日 星期一</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d28-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=Luke%202%3A46-51&version=CUV" target="_blank">路加福音 二46-51</a> (順命的兒女)</div></div>
@@ -446,7 +447,7 @@
   </div>
 
   <!-- Day 29 -->
-  <div class="card" id="day-29" data-date="29">
+  <div class="card" id="day-29">
     <div class="card-header"><span class="date-text">12月29日 星期二</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d29-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1%20Peter%204%3A1-2&version=CUV" target="_blank">彼得前書 四1-2</a></div></div>
@@ -457,7 +458,7 @@
   </div>
 
   <!-- Day 30 -->
-  <div class="card" id="day-30" data-date="30">
+  <div class="card" id="day-30">
     <div class="card-header"><span class="date-text">12月30日 星期三</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d30-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=1%20Peter%201%3A13-14&version=CUV" target="_blank">彼得前書 一13-14</a></div></div>
@@ -468,7 +469,7 @@
   </div>
 
   <!-- Day 31 -->
-  <div class="card" id="day-31" data-date="31">
+  <div class="card" id="day-31">
     <div class="card-header"><span class="date-text">12月31日 星期四</span></div>
     <div class="task-list">
       <div class="task-item"><input type="checkbox" class="task-checkbox" data-id="d31-1"><span class="task-label">默想</span><div class="task-content"><a href="https://www.biblegateway.com/passage/?search=John%2021%3A18-19&version=CUV" target="_blank">約翰福音 廿一18-19</a></div></div>
@@ -487,21 +488,13 @@
   }
 
   const checkboxes = document.querySelectorAll('.task-checkbox');
-  const progressText = document.getElementById('progress-text');
   const progressBar = document.getElementById('progress-bar');
-  const dateSelect = document.getElementById('date-select');
+  const progressPercent = document.getElementById('progress-percent');
+  const progressText = document.getElementById('progress-text');
+  const daysText = document.getElementById('days-text');
   const cards = document.querySelectorAll('.card');
 
-  // 1. 初始化日期下拉選單
-  cards.forEach(card => {
-    const dayNum = card.getAttribute('data-date');
-    const option = document.createElement('option');
-    option.value = dayNum;
-    option.textContent = `12月 ${dayNum} 日`;
-    dateSelect.appendChild(option);
-  });
-
-  // 2. 載入儲存嘅進度 (localStorage)
+  // 1. 載入儲存嘅進度 (localStorage)
   function loadProgress() {
     checkboxes.forEach(cb => {
       const id = cb.getAttribute('data-id');
@@ -511,43 +504,38 @@
     updateProgress();
   }
 
-  // 3. 儲存進度 (localStorage)
+  // 2. 儲存進度 (localStorage)
   function saveProgress(id, isChecked) {
     localStorage.setItem('dec_' + id, isChecked);
   }
 
-  // 4. 更新進度條同卡片狀態
+  // 3. 更新進度條同統計數字
   function updateProgress() {
-    const total = checkboxes.length;
-    const checked = document.querySelectorAll('.task-checkbox:checked').length;
+    const totalItems = checkboxes.length;
+    const checkedItems = document.querySelectorAll('.task-checkbox:checked').length;
     
-    progressText.textContent = `${checked} / ${total} 項`;
-    const percentage = (checked / total) * 100;
-    progressBar.style.width = `${percentage}%`;
+    // 計算百分比
+    const percent = Math.round((checkedItems / totalItems) * 100);
+    progressPercent.textContent = `${percent}%`;
+    progressBar.style.width = `${percent}%`;
+    progressText.textContent = `已完成 ${checkedItems} / ${totalItems} 項`;
 
+    // 計算完成天數
+    let completedDays = 0;
     cards.forEach(card => {
       const cardCheckboxes = card.querySelectorAll('.task-checkbox');
       const cardChecked = card.querySelectorAll('.task-checkbox:checked');
       if (cardCheckboxes.length > 0 && cardCheckboxes.length === cardChecked.length) {
         card.classList.add('completed');
+        completedDays++;
       } else {
         card.classList.remove('completed');
       }
     });
+    daysText.textContent = `${completedDays} / ${cards.length} 天`;
   }
 
-  // 5. 切換顯示邊一日嘅卡片 (用 style.display 強制控制)
-  function showCard(day) {
-    cards.forEach(card => {
-      if (card.getAttribute('data-date') === day) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
-
-  // 6. 綁定 Checkbox 事件
+  // 4. 綁定 Checkbox 事件
   checkboxes.forEach(cb => {
     cb.addEventListener('change', function() {
       saveProgress(this.getAttribute('data-id'), this.checked);
@@ -555,40 +543,36 @@
     });
   });
 
-  // 7. 綁定日期切換事件
-  dateSelect.addEventListener('change', function() {
-    showCard(this.value);
-  });
+  // 5. 清除所有紀錄
+  function clearAll() {
+    if (confirm('確定要清除所有打卡紀錄嗎？')) {
+      checkboxes.forEach(cb => {
+        const id = cb.getAttribute('data-id');
+        localStorage.removeItem('dec_' + id);
+        cb.checked = false;
+      });
+      updateProgress();
+    }
+  }
 
-  // 8. 頁面載入時強制執行
+  // 6. 頁面載入時自動碌去今日
   window.onload = function() {
     loadProgress();
 
     const today = new Date();
-    const currentMonth = today.getMonth() + 1; 
+    const currentMonth = today.getMonth() + 1; // 0-indexed
     const currentDay = today.getDate();
 
-    let defaultDay = 1;
+    // 如果今日係12月，就自動碌去今日嗰張卡片
     if (currentMonth === 12) {
-      defaultDay = currentDay;
-      if (defaultDay > 31) defaultDay = 31;
-    }
-
-    const hasDefaultCard = document.getElementById('day-' + defaultDay);
-    
-    // 用 setTimeout 延遲少少，確保 DOM 完全準備好
-    setTimeout(function() {
-      if (hasDefaultCard) {
-        dateSelect.value = defaultDay;
-        showCard(defaultDay);
-      } else {
-        dateSelect.value = "1";
-        showCard("1");
+      const todayCard = document.getElementById('day-' + currentDay);
+      if (todayCard) {
+        // 延遲少少，確保畫面載入完成
+        setTimeout(() => {
+          todayCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
       }
-      
-      // 強制將畫面捲到最頂
-      window.scrollTo(0, 0);
-    }, 50);
+    }
   };
 </script>
 
