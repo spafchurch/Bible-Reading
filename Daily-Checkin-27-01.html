@@ -1,1 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JANUARY 2027 · DAILY BREAD</title>
+<style>
+  :root {
+    --green-dark: #1B5E20;
+    --green-main: #2E7D32;
+    --green-light: #C8E6C9;
+    --green-bg: #E8F5E9;
+    --text-main: #333;
+    --text-muted: #666;
+    --border-color: #A5D6A7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background: var(--green-bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.6;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header {
+    background: var(--green-dark);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 1px; }
+  .header h2 { margin: 0 0 8px; font-size: 16px; font-weight: 500; opacity: .95; }
+  .header p { margin: 4px 0; font-size: 13px; opacity: .9; }
 
+  .progress-box {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-weight: 700; color: var(--green-dark);
+    margin-bottom: 8px;
+  }
+  .bar-bg {
+    background: #E8F5E9; border-radius: 20px; height: 14px; overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+  .bar-fill {
+    background: linear-gradient(90deg, #2E7D32, #66BB6A);
+    height: 100%; width: 0%; transition: width .3s;
+  }
+  .progress-sub {
+    margin-top: 8px; font-size: 12px; color: var(--text-muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+
+  .day-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .day-head {
+    background: var(--green-main);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 6px;
+  }
+  .day-date { font-weight: 700; font-size: 15px; }
+  .day-theme { font-size: 12px; opacity: .95; font-style: italic; }
+
+  .task {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .task:last-child { border-bottom: none; }
+  .task:hover { background: #f3faf4; }
+  .task.done { background: #f3faf4; }
+  .task.done .task-label { text-decoration: line-through; color: #999; }
+
+  .check {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--green-main);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px; color: #fff;
+    background: #fff; transition: background .15s;
+  }
+  .task.done .check { background: var(--green-main); }
+  .check::after { content: "✓"; opacity: 0; }
+  .task.done .check::after { opacity: 1; }
+
+  .task-label {
+    font-weight: 700; font-size: 13px; color: var(--green-dark);
+    width: 52px; flex-shrink: 0;
+  }
+  .task-content { font-size: 13px; flex: 1; }
+  .task-content a {
+    color: var(--green-dark);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--green-main);
+    margin-right: 4px;
+  }
+  .task-content a:hover { border-bottom-style: solid; }
+  .song-link {
+    color: var(--green-dark);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--green-main);
+  }
+  .song-link:hover { border-bottom-style: solid; }
+
+  .footer {
+    text-align: center; font-size: 12px; color: var(--text-muted);
+    padding: 16px 0 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>JANUARY 2027 · DAILY BREAD</h1>
+    <h2>看見神的榮耀 · 為的是記念主</h2>
+    <p>2027年1月 · 每日讀經三段 + 唱詩一首 · 共 124 項</p>
+    <p>快讀：詩篇 37–67 ／ 歷代志下、以斯拉記、尼希米記、以斯帖記、約伯記</p>
+    <p>點按經節開聖經內文 (和合本・繁體) ・ 點按詩歌開歌詞 (香港神的教會)</p>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-top">
+      <span>本月進度 <span id="pct">0%</span></span>
+      <span id="doneCount">0 / 124 項</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+    <div class="progress-sub">
+      <span>已完成 <span id="doneNum">0</span> / 124 項</span>
+      <span><span id="doneDays">0</span> / 31 天</span>
+    </div>
+  </div>
+
+  <div id="days"></div>
+
+  <div class="footer">
+    2027年1月 · 每日親近主
+  </div>
+</div>
+
+<script>
+const BIBLE = "https://www.biblegateway.com/passage/?search=";
+const VERSION = "&version=CUVMPT";
+
+function bibleLink(ref) {
+  return BIBLE + encodeURIComponent(ref) + VERSION;
+}
+
+// [日, 星期, 讀經主題, 唱詩主題, 默想經文, 詩篇, 快讀, 唱詩顯示, 唱詩URL]
+const data = [
+  [1,"星期五","心眼得開","父差主","太6:22-23","詩篇 37","歷代志下 33-34","12冊4","https://churchofgod.org.hk/hymns/h12-04-%e9%9c%87%e6%92%bc%e5%ae%87%e5%ae%99%e7%9a%84%e8%a1%a8%e9%81%94/"],
+  [2,"星期六","心眼得開","父差主","徒26:18","詩篇 38","歷代志下 35-36","12冊8","https://churchofgod.org.hk/hymns/h12-08-%e6%b8%ac%e4%b8%8d%e9%80%8f%e6%84%9b%e7%9a%84%e4%bb%98%e5%87%ba/"],
+  [3,"星期日","心眼得開","父差主","林後4:4-6","詩篇 39","以斯拉記 1-2","合訂本1冊42","https://churchofgod.org.hk/hymns/s01-042-%e7%84%a1%e4%bf%9d%e7%95%99%e7%9a%84%e6%84%9b/"],
+  [4,"星期一","心眼得開","父差主","林前2:9-12","詩篇 40","以斯拉記 3-4","12冊6","https://churchofgod.org.hk/hymns/h12-06-%e8%b5%b7%e8%aa%93%e3%80%81%e6%b0%b8%e4%b8%8d%e5%be%8c%e6%82%94%e3%80%81%e7%83%88%e7%84%b0%e6%84%9b%e7%9a%84%e6%b1%ba%e5%ae%9a/"],
+  [5,"星期二","心眼得開","這是我的身體","弗1:17-19","詩篇 41","以斯拉記 5-6","12冊15","https://churchofgod.org.hk/hymns/h12-15-%e6%9c%89%e4%b8%80%e5%ac%b0%e5%ad%a9%e7%82%ba%e6%88%91%e8%80%8c%e7%94%9f/"],
+  [6,"星期三","心眼得開","這是我的身體","可8:22-26","詩篇 42","以斯拉記 7-8","11冊47","https://churchofgod.org.hk/hymns/h11-047-%e7%be%94%e7%be%8a%e5%8d%91%e5%be%ae%e7%9a%84%e8%85%b3%e8%b9%a4%e8%88%87%e6%ba%ab%e6%83%85/"],
+  [7,"星期四","心眼得開","這是我的身體","約9:4-7","詩篇 43","以斯拉記 9-10","11冊48","https://churchofgod.org.hk/hymns/h11-048-%e7%82%ba%e6%88%91%e8%80%8c%e7%94%9f%e3%80%81%e8%80%8c%e6%ad%bb%ef%bc%8c%e4%bb%8a%e6%b0%b8%e6%b4%bb%e5%9c%a8%e6%88%91%e5%bf%83/"],
+  [8,"星期五","心眼得開","這是我的身體","約9:35-39","詩篇 44","尼希米記 1-2","13冊20(1,2,3)","https://churchofgod.org.hk/hymns/h13-20-%e8%a1%9d%e9%81%8e%e7%9c%8b%e4%be%86%e3%80%8c%e4%b8%8d%e5%8f%af%e8%83%bd%e3%80%8d/"],
+  [9,"星期六","看見神的榮耀","這是我的身體","徒7:1-7","詩篇 45","尼希米記 3-4","13冊32","https://churchofgod.org.hk/hymns/h13-32-%e8%90%ac%e9%87%8d%e5%b1%b1/"],
+  [10,"星期日","看見神的榮耀","這是我的身體","創32:24-30","詩篇 46","尼希米記 5-6","合訂本2冊92","https://churchofgod.org.hk/hymns/s2-092-%e6%b0%b8%e9%81%a0%e7%9a%84%e6%8a%95%e5%85%a5/"],
+  [11,"星期一","看見神的榮耀","這是我的身體","出3:1-6","詩篇 47","尼希米記 7-8","合訂本2冊94","https://churchofgod.org.hk/hymns/s2-094-%e4%b8%bb%e6%b0%b8%e7%82%ba%e4%ba%ba%ef%bc%8e%e4%bb%a5%e9%a6%ac%e5%85%a7%e5%88%a9/"],
+  [12,"星期二","看見神的榮耀","這是我的身體","出3:7-10","詩篇 48","尼希米記 9-10","合訂本1冊36(1,2,3)","https://churchofgod.org.hk/hymns/s1-036-%e4%b8%bb%e7%9a%84%e7%a5%95%e5%af%86%ef%bc%9a%e7%a5%82%e6%88%80%e6%85%95%e6%88%91/"],
+  [13,"星期三","看見神的榮耀","這是我的身體","出33:17-23","詩篇 49","尼希米記 11-12","13冊43(1,2,3)","https://churchofgod.org.hk/hymns/h13-43-%e6%88%91%e7%82%ba%e7%a5%a2%e5%bf%83%e5%ba%95%e8%80%8c%e6%9c%89%ef%bc%8c%e7%a5%a2%e5%bf%83%e5%ba%95%e7%82%ba%e6%88%91%e5%ad%98%e7%95%99/"],
+  [14,"星期四","看見神的榮耀","為你們捨的","出15:1-7","詩篇 50","尼希米記 13","13冊24(1)","https://churchofgod.org.hk/hymns/h13-24%e6%81%a9%e9%87%8d%e5%a6%82%e5%b1%b1/"],
+  [15,"星期五","看見神的榮耀","為你們捨的","書4:19-24","詩篇 51","以斯帖記 1-2","13冊39","https://churchofgod.org.hk/hymns/h13-39-%e9%9c%87%e6%92%bc%e6%88%91%e5%bf%83%e7%9a%84%e6%83%85%e6%84%9b/"],
+  [16,"星期六","看見神的榮耀","為你們捨的","士6:20-24","詩篇 52","以斯帖記 3-4","12冊46(1,2)","https://churchofgod.org.hk/hymns/h12-46-%e6%bb%b4%e8%a1%80%e7%9a%84%e5%bf%83%e7%9a%84%e7%a7%98%e5%af%86/"],
+  [17,"星期日","看見神的榮耀","為你們捨的","士13:17-23","詩篇 53","以斯帖記 5-6","合訂本1冊62","https://churchofgod.org.hk/hymns/s1-062-%e8%a1%80%e7%9a%84%e6%83%85/"],
+  [18,"星期一","看見神的榮耀","為你們捨的","詩篇 8:1-5","詩篇 54","以斯帖記 7-8","合訂本1冊56","https://churchofgod.org.hk/hymns/s1-056-%e5%8d%81%e6%9e%b6%e6%84%9b%e7%9a%84%e6%b7%b1%e5%ba%a6/"],
+  [19,"星期二","看見神的榮耀","為你們捨的","王下2:9-12","詩篇 55","以斯帖記 9-10","11冊53(1,2,3)","https://churchofgod.org.hk/hymns/h11-053-%e6%af%8f%e7%95%b6%e6%88%91%e6%83%b3%e5%bf%b5%e4%bd%a0%e7%9a%84%e6%84%9b/"],
+  [20,"星期三","看見神的榮耀","為你們捨的","王下6:15-18","詩篇 56","約伯記 1-2","11冊51(1,2)","https://churchofgod.org.hk/hymns/h11-051-%e4%b8%bb%e7%9a%84%e6%84%9b%e9%a1%98%e3%80%81%e5%89%8d%e9%9d%a2%e7%9a%84%e5%96%9c%e6%a8%82/"],
+  [21,"星期四","看見神的榮耀","為你們捨的","王上3:5-10","詩篇 57","約伯記 3-4","11冊62(1,2)","https://churchofgod.org.hk/hymns/h11-062-%e9%9c%87%e6%92%bc%e5%a4%a9%e5%9c%b0%e3%80%81%e6%88%91%e5%bf%83%e5%80%8b%e4%ba%ba%e7%9a%84%e6%84%9b/"],
+  [22,"星期五","看見神的榮耀","這杯是用我的血所立的新約","王上18:36-39","詩篇 58","約伯記 5-6","15冊72(1)","https://churchofgod.org.hk/hymns/h15-72-%e4%b8%bb%e6%b0%b8%e9%81%a0%e5%87%b9%e9%99%b7%e6%84%9b%e7%9a%84%e5%82%b7%e7%97%95/"],
+  [23,"星期六","看見神的榮耀","這杯是用我的血所立的新約","代下7:1-3","詩篇 59","約伯記 7-8","17冊42","https://churchofgod.org.hk/hymns/h17-42-%e7%84%a1%e9%99%90%e6%87%b8%e6%ae%8a%e7%9a%84%e6%84%9b%e5%80%86%ef%bc%8c%e6%9c%80%e9%9c%87%e6%92%bc%e5%8b%95%e4%ba%ba%ef%bc%8c%e6%9c%80%e5%ae%8c%e7%be%8e%e7%9a%84%e7%b5%90%e9%80%a3/"],
+  [24,"星期日","看見神的榮耀","這杯是用我的血所立的新約","賽6:1-3","詩篇 60","約伯記 9-10","21冊70","https://churchofgod.org.hk/hymns/h21-70-%e7%a5%9e%e3%80%81%e6%88%91%e4%b8%ad%e9%96%93%e6%b0%b8%e9%81%a0%e5%86%8d%e7%84%a1%e7%bd%aa%ef%bc%8c%e5%8f%aa%e6%9c%89%e7%a5%a2%e6%84%9b%e7%b4%84/"],
+  [25,"星期一","看見神的榮耀","這杯是用我的血所立的新約","賽6:4-8","詩篇 61","約伯記 11-12","12冊46(2,3)","https://churchofgod.org.hk/hymns/h12-46-%e6%bb%b4%e8%a1%80%e7%9a%84%e5%bf%83%e7%9a%84%e7%a7%98%e5%af%86/"],
+  [26,"星期二","看見神的榮耀","這杯是用我的血所立的新約","約12:37-43","詩篇 62","約伯記 13-14","合訂本1冊92","https://churchofgod.org.hk/hymns/s1-092-%e6%88%91%e8%88%87%e4%b8%bb%e6%88%90%e7%82%ba%e4%b8%80%e9%9d%88/"],
+  [27,"星期三","看見神的榮耀","直等到衪來","賽53:1-3","詩篇 63","約伯記 15-16","合訂本1冊102","https://churchofgod.org.hk/hymns/s1-102-%e6%af%94%e7%89%b9%e5%b1%b1%e4%b8%8a%e5%80%99%e4%b8%bb%e4%be%86/"],
+  [28,"星期四","看見神的榮耀","直等到衪來","結1:26-28","詩篇 64","約伯記 17-18","合訂本1冊109(1,2,3)","https://churchofgod.org.hk/hymns/s1-109-%e6%9c%89%e4%b8%80%e5%a4%a9%e4%b8%bb%e8%a6%81%e5%86%8d%e4%be%86/"],
+  [29,"星期五","看見神的榮耀","直等到衪來","但7:9-10","詩篇 65","約伯記 19-20","合訂本2冊163(1,3)","https://churchofgod.org.hk/hymns/s2-163-%e6%96%b0%e8%80%b6%e8%b7%af%e6%92%92%e5%86%b7%e7%9a%84%e7%95%b0%e8%b1%a1/"],
+  [30,"星期六","看見神的榮耀","直等到衪來","啟1:12-16","詩篇 66","約伯記 21-22","16冊53","https://churchofgod.org.hk/hymns/h16-53-%e6%96%b0%e5%a4%a9%e6%96%b0%e5%9c%b0%e6%96%b0%e5%9f%8e%ef%bc%81%e6%96%b0%ef%bc%81%e7%be%8e%ef%bc%81%e7%94%9c%ef%bc%81-2/"],
+  [31,"星期日","看見神的榮耀","直等到衪來","啟1:17-18","詩篇 67","約伯記 23-24","合訂本1冊113","https://churchofgod.org.hk/hymns/s1-113-%e7%94%9c%e6%9c%9b/"]
+];
+
+const TOTAL = data.length * 4;
+const daysEl = document.getElementById("days");
+
+data.forEach(row => {
+  const [d, wk, theme1, theme2, med, psalm, fast, song, songUrl] = row;
+  const card = document.createElement("div");
+  card.className = "day-card";
+  card.innerHTML = `
+    <div class="day-head">
+      <span class="day-date">1月${d}日 星期${wk}</span>
+      <span class="day-theme">（${theme1} / ${theme2}）</span>
+    </div>
+    <div class="task" data-id="m-${d}">
+      <div class="check"></div>
+      <div class="task-label">默想</div>
+      <div class="task-content"><a href="${bibleLink(med)}" target="_blank">${med}</a></div>
+    </div>
+    <div class="task" data-id="p-${d}">
+      <div class="check"></div>
+      <div class="task-label">詩篇</div>
+      <div class="task-content"><a href="${bibleLink(psalm)}" target="_blank">${psalm}</a></div>
+    </div>
+    <div class="task" data-id="f-${d}">
+      <div class="check"></div>
+      <div class="task-label">快讀</div>
+      <div class="task-content"><a href="${bibleLink(fast)}" target="_blank">${fast}</a></div>
+    </div>
+    <div class="task" data-id="s-${d}">
+      <div class="check"></div>
+      <div class="task-label">唱詩</div>
+      <div class="task-content"><a class="song-link" href="${songUrl}" target="_blank">${song}</a></div>
+    </div>
+  `;
+  daysEl.appendChild(card);
+});
+
+const tasks = document.querySelectorAll(".task");
+tasks.forEach(t => {
+  t.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") return;
+    t.classList.toggle("done");
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const done = document.querySelectorAll(".task.done").length;
+  const pct = Math.round(done / TOTAL * 100);
+  document.getElementById("pct").textContent = pct + "%";
+  document.getElementById("doneCount").textContent = done + " / " + TOTAL + " 項";
+  document.getElementById("doneNum").textContent = done;
+  document.getElementById("bar").style.width = pct + "%";
+
+  let doneDays = 0;
+  data.forEach(row => {
+    const d = row[0];
+    const all = ["m","p","f","s"].every(k =>
+      document.querySelector(`.task[data-id="${k}-${d}"]`).classList.contains("done")
+    );
+    if (all) doneDays++;
+  });
+  document.getElementById("doneDays").textContent = doneDays;
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
