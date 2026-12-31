@@ -59,18 +59,24 @@
     font-size: 13px;
   }
   th {
-    background-color: #d7eeda;
-    color: var(--green-dark);
+    background-color: #0D3B12;
+    color: #fff;
     padding: 10px 6px;
-    border-bottom: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--green-dark);
     text-align: left;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
   }
   td {
     padding: 8px 4px;
     border-bottom: 1px solid #eee;
     vertical-align: top;
+  }
+  tbody tr:not(.group-header):nth-child(odd) {
+    background-color: #f3faf4;
+  }
+  tbody tr:not(.group-header):nth-child(even) {
+    background-color: #fff;
   }
   .group-header {
     background-color: var(--green-main);
